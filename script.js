@@ -15,3 +15,17 @@ if ('IntersectionObserver' in window) {
   }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
   sections.forEach((s) => io.observe(s));
 }
+
+const bar = document.querySelector('.progress');
+const toTop = document.querySelector('.totop');
+
+function onScroll() {
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  const ratio = max > 0 ? window.scrollY / max : 0;
+  if (bar) bar.style.width = (ratio * 100).toFixed(2) + '%';
+  if (toTop) toTop.classList.toggle('on', window.scrollY > 640);
+}
+
+window.addEventListener('scroll', onScroll, { passive: true });
+window.addEventListener('resize', onScroll);
+onScroll();
