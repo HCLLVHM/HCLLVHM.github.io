@@ -123,7 +123,7 @@
         <div class="feature-body">
           <p class="kicker">精选 · 已开源</p>
           <h3>图片批处理器</h3>
-          <p>批量改尺寸、智能裁切、增强、水印、转格式。本地算法开箱即用，想更准可以接 YOLO + Segment Anything 做 AI 裁切。单文件 Python + Tkinter，中 / 英 / 越三语界面，470+ 单元测试。</p>
+          <p>批量改尺寸、智能裁切、增强、水印、转格式。本地算法开箱即用，想更准可以接 YOLO + Segment Anything 做 AI 裁切。单文件 Python + Tkinter，主程序 10,428 行；中 / 英 / 越三语界面，475 项单元测试全绿。当前 V15 系列，打包 Lite / AI / Nuitka 三种形态。</p>
           <ul class="chips">
             <li>Python</li><li>Tkinter</li><li>Pillow</li><li>OpenCV</li><li>YOLO + SAM</li>
           </ul>
@@ -138,19 +138,19 @@
       <div class="grid">
         <article class="card">
           <div class="card-top"><h3>LabLink</h3><span class="badge">局域网</span></div>
-          <p>文件互传的中枢 + 客户端双角色：UDP 组播自动发现、配对审批、回收站、文件锁、SHA-256 去重，还能挂 Cloudflare 隧道给外网访问。</p>
+          <p>文件互传的中枢 + 客户端双角色（当前 v1.5.2）：UDP 组播自动发现、配对审批、回收站、文件锁、SHA-256 去重、多账户与角色权限，能挂 Cloudflare 隧道给外网访问。</p>
           <ul class="chips"><li>Python</li><li>SQLite</li><li>SSE</li><li>组播</li><li>三语</li></ul>
         </article>
 
         <article class="card">
           <div class="card-top"><h3>LabCenter</h3><span class="badge">平台</span></div>
-          <p>实验室管理平台：申请接单、测试记录、甘特排期、耗材、培训、只读大屏。标准库 HTTP + SQLite WAL，多账户角色，管理员 TOTP 二次验证。</p>
+          <p>实验室管理平台（1.6.49 系列）：申请接单、测试记录、甘特排期、耗材、培训、只读大屏、标签模板设计器。标准库 HTTP + SQLite WAL，多账户角色，管理员 TOTP 二次验证，支持版本升级与回滚。</p>
           <ul class="chips"><li>Python</li><li>SQLite WAL</li><li>原生 HTML</li><li>TOTP</li></ul>
         </article>
 
         <article class="card">
           <div class="card-top"><h3>实验室报告生成器</h3><span class="badge">工具</span></div>
-          <p>把测试数据按模板批量排成 Word 报告，多版本目录并存；与 LabLink 联动可一键发布到报告中心，别人扫码就能取。</p>
+          <p>把测试数据按模板批量排成 Word 报告（当前 V1.0.1）；与 LabLink 联动可一键发布到报告中心，别人扫码就能取。每个版本单独目录并存，旧版随时能回退。</p>
           <ul class="chips"><li>Python</li><li>python-docx</li><li>Tkinter</li></ul>
         </article>
 
@@ -159,6 +159,25 @@
           <p>基于 BepInEx 的单机游戏修改器，覆盖 20 款游戏，进游戏按 F9 呼出菜单。早期作品，代码按游戏目录分仓，现不再公开。</p>
           <ul class="chips"><li>C#</li><li>BepInEx</li><li>Harmony</li><li>IL2CPP</li></ul>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-label="工程数据">
+    <div class="wrap">
+      <div class="metrics">
+        <div class="metric"><b>10,428</b><span>图片批处理器主程序行数，仍然是单文件</span></div>
+        <div class="metric"><b>475</b><span>该项目的单元测试，每次改动前全跑一遍</span></div>
+        <div class="metric"><b>1.5.2</b><span>LabLink 当前版本，中枢 + 客户端双角色</span></div>
+        <div class="metric"><b>1.6.49</b><span>LabCenter 当前版本系列，SQLite WAL + 标准库 HTTP</span></div>
+      </div>
+      <div class="now">
+        <p class="kicker">现在正在做</p>
+        <ul>
+          <li><b>LabCenter</b><span>1.6.49.x 迭代：标签模板设计器、升级与回滚、磁盘保留策略、性能页。</span></li>
+          <li><b>LabLink</b><span>1.5.x：多账户与角色边界、文件锁、云隧道入口，源码运行 + 独立安装包。</span></li>
+          <li><b>这个站点</b><span>纯静态 HTML / CSS，托管在 GitHub Pages，源码公开可抄。</span></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -191,21 +210,37 @@
     </div>
   </section>
 
-  <section id="log" class="section">
+  <section class="section" aria-label="做法">
     <div class="wrap">
       <header class="sec-head">
         <span class="sec-no">04</span>
+        <h2>做法</h2>
+        <span class="sec-rule" aria-hidden="true"></span>
+      </header>
+      <ol class="principles">
+        <li><b>单文件优先</b><span>能一个 .py 跑起来就不拆包，别人双击就能用；拆包必须换来看得见的好处。</span></li>
+        <li><b>离线优先</b><span>依赖越少越好，断网也能跑。联网的只做可选增强，不给基础功能上锁。</span></li>
+        <li><b>先有测试再动刀</b><span>图片批处理器 475 项单测、LabCenter 每版跑回归，改完先看绿的再上线。</span></li>
+        <li><b>版本目录并存</b><span>每次升级单开目录（V0.9.7、V1.0.0…），旧版留着能回滚，绝不覆盖。</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="log" class="section">
+    <div class="wrap">
+      <header class="sec-head">
+        <span class="sec-no">05</span>
         <h2>动态</h2>
         <span class="sec-rule" aria-hidden="true"></span>
       </header>
       <ol class="timeline">
         <li>
           <time>2026</time>
-          <div><h3>个人站上线</h3><p>用 GitHub Pages 搭了这个站点，顺手把图片批处理器开源并补上文档、CI 与单元测试。</p></div>
+          <div><h3>个人站与开源仓库上线</h3><p>用 GitHub Pages 搭了这个站点；把图片批处理器开源，补上中英双语文档、CI、单元测试与预编译说明。</p></div>
         </li>
         <li>
           <time>2025</time>
-          <div><h3>实验室系统成体系</h3><p>LabLink 做到 0.9.x（中枢 / 客户端、三语、回收站、聊天），LabCenter 从申请接单长到甘特、耗材与只读大屏。</p></div>
+          <div><h3>实验室系统成体系</h3><p>LabLink 从 0.9 长到 1.5（中枢 / 客户端、多账户、文件锁、云隧道），LabCenter 从申请接单长到甘特、耗材、只读大屏与 TOTP 二次验证。</p></div>
         </li>
         <li>
           <time>2024</time>
