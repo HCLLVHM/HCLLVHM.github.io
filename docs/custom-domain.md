@@ -135,3 +135,25 @@ AAAA  @   2606:50c0:8003::153
 4. 等证书 → 勾 **Enforce HTTPS**。
 5. 改 canonical / og:url / og:image / sitemap / robots / README 徽章。
 6. `curl -I https://www.labdrop.top/` 看到 `HTTP/2 200` 就完成了。
+
+---
+
+## 7. 本次实测记录（2026-12-14）
+
+DNS 解析生效后、GitHub Pages 里还没填 Custom domain 时：
+
+- `http://www.labdrop.top/` → **404**
+- `https://www.labdrop.top/` → `SSL: CERTIFICATE_VERIFY_FAILED / Hostname mismatch`
+
+随后**只往仓库根推了一个 `CNAME` 文件**（内容就一行 `www.labdrop.top`），没有登录网页设置：
+
+```bash
+printf 'www.labdrop.top\n' > CNAME
+git add CNAME && git commit -m 'chore: claim custom domain' && git push origin main
+```
+
+约 30 秒后 `http://www.labdrop.top/` 返回 200；再约 20 秒 `https://www.labdrop.top/` 的证书也签发完成（Let's Encrypt，SAN 仅 `www.labdrop.top`），带证书校验访问 200。
+
+结论：**分支发布模式下，`CNAME` 文件本身就能完成域名绑定**，Settings 里的 Custom domain 输入框只是同一件事的图形入口。想改回默认域名，删掉这个文件再推一次即可。
+
+域名绑定后已把 `index.html` 的 canonical / og:url / og:image / twitter:image / JSON-LD、`robots.txt`、`sitemap.xml`、个人主页 README 徽章全部切到 `https://www.labdrop.top/`，默认域名 `hcllvhm.github.io` 仍可访问。
