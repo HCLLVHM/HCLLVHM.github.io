@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>图片批处理器 — 批量改图与 AI 裁切 · HCLStudio</title>
+<meta name="description" content="图片批处理器：批量改尺寸、五种裁切策略、AI 智能裁切、增强、水印与格式转换。单文件 Python + Tkinter，中 / 英 / 越三语界面，MIT 开源。" />
+<meta name="author" content="HCLStudio" />
+<meta name="theme-color" content="#060a12" />
+<meta name="robots" content="index,follow,max-image-preview:large" />
+<link rel="canonical" href="https://www.labdrop.top/image-batch-processor.html" />
+<meta property="og:site_name" content="HCLStudio" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:url" content="https://www.labdrop.top/image-batch-processor.html" />
+<meta property="og:title" content="图片批处理器 — 批量改图与 AI 裁切" />
+<meta property="og:description" content="批量改尺寸、裁切、增强、水印、转格式；本地算法开箱即用，可选 YOLO + SAM 智能裁切。" />
+<meta property="og:type" content="article" />
+<meta property="og:image" content="https://www.labdrop.top/assets/og.png" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="640" />
+<meta property="og:image:alt" content="HCLStudio 个人主页横幅" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="图片批处理器 — 批量改图与 AI 裁切" />
+<meta name="twitter:description" content="单文件 Python + Tkinter 批量图片工具，本地算法 + 可选 AI 裁切。" />
+<meta name="twitter:image" content="https://www.labdrop.top/assets/og.png" />
+<link rel="icon" href="assets/avatar.png" />
+<link rel="apple-touch-icon" href="assets/avatar.png" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"图片批处理器","operatingSystem":"Windows","softwareVersion":"V15","applicationCategory":"MultimediaApplication","license":"https://opensource.org/licenses/MIT","url":"https://www.labdrop.top/image-batch-processor.html","codeRepository":"https://github.com/HCLLVHM/image-batch-processor","author":{"@type":"Organization","name":"HCLStudio"},"offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}}
+</script>
+<link rel="stylesheet" href="style.css?v=20261215a" />
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="index.html" aria-label="HCLStudio 首页">
+      <span class="brand-mark" aria-hidden="true">H</span>
+      <span class="brand-text">HCLStudio</span>
+    </a>
+    <nav class="nav" aria-label="页面导航">
+      <a href="index.html#about">关于</a>
+      <a class="active" href="index.html#work">作品</a>
+      <a href="index.html#stack">技术栈</a>
+      <a href="index.html#log">动态</a>
+      <a href="index.html#contact">联系</a>
+    </nav>
+    <a class="gh" href="https://github.com/HCLLVHM" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</header>
+
+<main id="main" class="case-page">
+  <div class="wrap">
+    <a class="backlink" href="index.html#work">← 返回作品</a>
+
+    <section class="case-hero" aria-label="项目概览">
+      <div>
+        <p class="case-kicker">开源项目 / IMAGE BATCH PROCESSOR</p>
+        <h1 class="case-title">图片批处理器</h1>
+        <p class="case-lead">一次处理成百上千张图片：批量改尺寸、智能裁切、增强、水印、转格式。纯 Python + Tkinter 单文件程序，本地算法开箱即用，想更准可以接 YOLO + SAM 做 AI 裁切。</p>
+        <div class="case-actions">
+          <a class="btn btn-solid" href="https://github.com/HCLLVHM/image-batch-processor" target="_blank" rel="noopener">查看源码</a>
+          <a class="btn" href="https://github.com/HCLLVHM/image-batch-processor/releases" target="_blank" rel="noopener">Releases</a>
+          <a class="btn" href="https://github.com/HCLLVHM/image-batch-processor/blob/main/docs/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md" target="_blank" rel="noopener">使用说明</a>
+        </div>
+        <dl class="case-meta">
+          <div><dt>当前版本</dt><dd>V15 系列</dd></div>
+          <div><dt>运行环境</dt><dd>Windows · Python 3.9+</dd></div>
+          <div><dt>开源许可</dt><dd>MIT</dd></div>
+        </dl>
+      </div>
+      <figure class="shot">
+        <img src="assets/screenshot-main.png" alt="图片批处理器 V15 主界面：左侧参数面板，右侧图片预览" decoding="async" />
+        <figcaption>V15 界面：左侧切页签配置全局尺寸与裁剪策略，右侧实时预览，底部用快捷键逐张检查。</figcaption>
+      </figure>
+    </section>
+  </div>
+
+  <section class="case-section" aria-labelledby="caps">
+    <div class="wrap">
+      <header class="sec-head">
+        <span class="sec-no">01</span>
+        <h2 id="caps">核心能力</h2>
+        <span class="sec-rule" aria-hidden="true"></span>
+      </header>
+      <div class="case-grid">
+        <article class="case-card"><span class="num">01</span><h3>批量尺寸与格式</h3><p>按原图、固定尺寸（如 800×800）或百分比缩放输出，可旋转、翻转、背景填充；导出 JPG / PNG / WEBP / BMP / TIF。</p></article>
+        <article class="case-card"><span class="num">02</span><h3>五种裁切策略</h3><p>紧凑最小包围、居中裁切、手动框选等五种方式；预览上叠加检测框、裁剪区与安全区，切错一眼就能看出来。</p></article>
+        <article class="case-card"><span class="num">03</span><h3>AI 智能裁切</h3><p>可选接 YOLO 检测 + SAM 分割，自己训练的权重放到程序同目录即可被自动扫描并用于裁剪；不装 AI 依赖也能正常运行。</p></article>
+        <article class="case-card"><span class="num">04</span><h3>增强与水印</h3><p>批量调亮度、对比度、饱和度，加圆角与描边，叠加文字或图片水印；所有效果可在输出前统一预览。</p></article>
+        <article class="case-card"><span class="num">05</span><h3>高效批处理</h3><p>支持递归子文件夹、多线程并发、同名冲突检测与自动改名；处理过程中可随时停止，日志实时滚动。</p></article>
+        <article class="case-card"><span class="num">06</span><h3>顺手的细节</h3><p>预设保存与调用、暗黑模式、中 / 英 / 越三语界面；F6 原图对照、F7 A/B 对比、Ctrl + 滚轮放大，逐张检查很快。</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-section" aria-labelledby="start">
+    <div class="wrap">
+      <header class="sec-head">
+        <span class="sec-no">02</span>
+        <h2 id="start">快速开始</h2>
+        <span class="sec-rule" aria-hidden="true"></span>
+      </header>
+      <ol class="steps">
+        <li><b>从源码直接运行</b><span>安装 Python 3.9+ 后在仓库目录执行 <code>pip install -r requirements.txt</code>，再运行 <code>python imgproc.py</code>；Windows 下也可以直接双击 <code>run.bat</code>。</span></li>
+        <li><b>可选：启用 AI 裁切</b><span>基础功能只依赖 Pillow / OpenCV / NumPy。需要 AI 裁切时按使用说明安装 <code>ultralytics</code> 等可选依赖，把 <code>*.pt</code> / <code>*.pth</code> 权重放到程序同目录；训练自己的检测模型可以看「模型训练」文档。</span></li>
+        <li><b>打包成 exe</b><span>仓库附带 <code>Lite.spec</code>（轻量版，依赖少）与 <code>AI.spec</code>（完整版，包含 torch / ultralytics / SAM）两套 PyInstaller 配置；预编译包统一在 GitHub Releases 分发。</span></li>
+      </ol>
+      <p class="case-note">仓库只保留源码、文档与示例数据；模型权重与打包产物不提交进仓库。当前可直接从源码运行，或到 Releases 页面查看已发布的压缩包。</p>
+    </div>
+  </section>
+
+  <section class="case-section" aria-labelledby="build">
+    <div class="wrap">
+      <header class="sec-head">
+        <span class="sec-no">03</span>
+        <h2 id="build">工程与文档</h2>
+        <span class="sec-rule" aria-hidden="true"></span>
+      </header>
+      <div class="case-spec">
+        <div><b>单文件</b><span>核心逻辑集中在一个 Python 文件里，拷贝即可运行；没有安装器与数据库依赖。</span></div>
+        <div><b>三语界面</b><span>中文 / English / Tiếng Việt 三套界面文案随版本维护。</span></div>
+        <div><b>CI 矩阵</b><span>GitHub Actions 在 Python 3.9 / 3.11 / 3.12 上检查语法、跑单元测试与工具脚本冒烟。</span></div>
+        <div><b>文档齐全</b><span>中英双语 README、使用说明、模型训练指南、LabelMe → YOLO 转换与数据切分脚本。</span></div>
+      </div>
+      <p class="case-note warn">许可提示：本项目代码使用 MIT 许可；可选依赖 <code>ultralytics</code> 为 AGPL-3.0，Segment Anything 为 Apache-2.0。只使用本地图像算法时不需要安装这些依赖。</p>
+      <div class="case-links">
+        <a href="https://github.com/HCLLVHM/image-batch-processor" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+        <a href="https://github.com/HCLLVHM/image-batch-processor/blob/main/README.en.md" target="_blank" rel="noopener">English README ↗</a>
+        <a href="https://github.com/HCLLVHM/image-batch-processor/blob/main/docs/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md" target="_blank" rel="noopener">使用说明 ↗</a>
+        <a href="https://github.com/HCLLVHM/image-batch-processor/blob/main/docs/%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83.md" target="_blank" rel="noopener">模型训练指南 ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-last" aria-label="获取方式">
+    <div class="wrap contact">
+      <div>
+        <h2>想批量处理一批图片？</h2>
+        <p>直接克隆源码运行即可；需要打包好的 exe 或反馈问题，请到 GitHub 仓库。</p>
+      </div>
+      <div class="contact-links">
+        <a class="btn btn-solid" href="https://github.com/HCLLVHM/image-batch-processor" target="_blank" rel="noopener">查看仓库</a>
+        <a class="btn" href="index.html#work">更多作品</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>© <span id="year">2026</span> HCLStudio</span>
+    <span class="sep">/</span>
+    <a href="https://github.com/HCLLVHM/image-batch-processor" target="_blank" rel="noopener">项目仓库</a>
+    <span class="sep">/</span>
+    <a href="https://github.com/HCLLVHM/HCLLVHM.github.io" target="_blank" rel="noopener">本站源码</a>
+  </div>
+</footer>
+
+<a class="totop" href="#top" aria-label="回到顶部">↑</a>
+<script src="script.js?v=20261215a"></script>
+</body>
+</html>

@@ -4,12 +4,14 @@
 
 | 文件 | 作用 |
 | --- | --- |
-| `index.html` | 页面结构与文案、SEO 元信息（canonical / Open Graph / Twitter Card / JSON-LD） |
+| `index.html` | 首页结构与文案、SEO 元信息（canonical / Open Graph / Twitter Card / JSON-LD） |
+| `lanshare.html` | LanShare 项目详情页（能力、快速开始、下载与仓库链接） |
+| `image-batch-processor.html` | 图片批处理器项目详情页（能力、快速开始、文档链接） |
 | `style.css` | 全部样式（深色主题，CSS 变量在 `:root`） |
 | `script.js` | 滚动进度条、导航高亮、回到顶部、footer 年份 |
 | `404.html` | 自定义 404 页（GitHub Pages 自动使用根目录的 404.html） |
 | `robots.txt` | 允许抓取并声明 sitemap 地址 |
-| `sitemap.xml` | 单页站点地图 |
+| `sitemap.xml` | 站点地图（首页 + 两个项目详情页） |
 | `assets/` | 头像、横幅、项目截图、社交分享图 `og.png` |
 | `docs/custom-domain.md` | 用自有域名（labdrop.top）指向本站的完整步骤与排错表 |
 | `.nojekyll` | 关掉 Jekyll，静态文件原样发布 |
