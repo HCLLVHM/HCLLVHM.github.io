@@ -2,12 +2,30 @@
 
 个人主页源码（纯静态，无构建步骤）。
 
-- `index.html` — 页面结构与文案
-- `style.css` — 全部样式（深色主题，CSS 变量在 :root）
-- `script.js` — 只做两件事：footer 年份、导航高亮
-- `assets/` — 头像与横幅
-- `.nojekyll` — 关掉 Jekyll，静态文件原样发布
+| 文件 | 作用 |
+| --- | --- |
+| `index.html` | 页面结构与文案、SEO 元信息（canonical / Open Graph / Twitter Card / JSON-LD） |
+| `style.css` | 全部样式（深色主题，CSS 变量在 `:root`） |
+| `script.js` | 滚动进度条、导航高亮、回到顶部、footer 年份 |
+| `404.html` | 自定义 404 页（GitHub Pages 自动使用根目录的 404.html） |
+| `robots.txt` | 允许抓取并声明 sitemap 地址 |
+| `sitemap.xml` | 单页站点地图 |
+| `assets/` | 头像、横幅、项目截图、社交分享图 `og.png` |
+| `docs/custom-domain.md` | 用自有域名（labdrop.top）指向本站的完整步骤与排错表 |
+| `.nojekyll` | 关掉 Jekyll，静态文件原样发布 |
 
-本地预览：在该目录执行 `py -3 -m http.server 8766`，浏览器打开 http://127.0.0.1:8766/
+## 本地预览
 
-部署：推到 `HCLLVHM/HCLLVHM.github.io` 的 `main` 分支，GitHub Pages 自动发布到 https://hcllvhm.github.io/
+在该目录执行：
+
+```bash
+py -3 -m http.server 8766
+```
+
+浏览器打开 <http://127.0.0.1:8766/>。
+
+## 部署
+
+推到 `HCLLVHM/HCLLVHM.github.io` 的 `main` 分支，GitHub Pages 自动发布到 <https://hcllvhm.github.io/>。
+
+> 改了 `style.css` / `script.js` 记得同步改 `index.html` 里的 `?v=...` 版本号，否则访客会命中旧缓存。
