@@ -26,6 +26,6 @@ py -3 -m http.server 8766
 
 ## 部署
 
-推到 `HCLLVHM/HCLLVHM.github.io` 的 `main` 分支，GitHub Pages 自动发布到 <https://hcllvhm.github.io/>。
+推到 `HCLLVHM/HCLLVHM.github.io` 的 `main` 分支，GitHub Pages 自动发布。正式域名 <https://www.labdrop.top/>（由仓库根 `CNAME` 文件声明），默认域名 <https://hcllvhm.github.io/> 仍可访问。
 
 > 改了 `style.css` / `script.js` 记得同步改 `index.html` 里的 `?v=...` 版本号，否则访客会命中旧缓存。

@@ -1,6 +1,6 @@
 # 把 labdrop.top 接到本站（Cloudflare DNS + GitHub Pages）
 
-本站默认地址是 <https://hcllvhm.github.io/>。本文记录用自有域名 **labdrop.top** 指向它的完整流程、验证方法和排错表。
+本站默认地址是 <https://hcllvhm.github.io/>，正式地址 <https://www.labdrop.top/>（2026-12-14 已上线，Let's Encrypt 证书生效）。本文记录用自有域名 **labdrop.top** 指向它的完整流程、验证方法和排错表。
 每一步都写了「在哪操作 / 填什么 / 怎么确认成功」，照着做即可。
 
 ---

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hcllvhm.github.io/sitemap.xml
+Sitemap: https://www.labdrop.top/sitemap.xml
