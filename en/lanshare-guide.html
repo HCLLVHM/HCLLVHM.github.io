@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LanShare Usage Guide — LAN file sharing · HCLStudio</title>
+<meta name="description" content="LanShare 4.33.0 usage guide: download and first launch, shared folder modes, members and roles, browser access, WebDAV mounting, share links, HTTPS, configuration, CLI reference, and troubleshooting." />
+<meta name="author" content="HCLStudio" />
+<meta name="theme-color" content="#060a12" />
+<meta name="robots" content="index,follow,max-image-preview:large" />
+<link rel="canonical" href="https://www.labdrop.top/en/lanshare-guide.html" />
+<link rel="alternate" hreflang="zh-CN" href="https://www.labdrop.top/lanshare-guide.html" />
+<link rel="alternate" hreflang="en" href="https://www.labdrop.top/en/lanshare-guide.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.labdrop.top/lanshare-guide.html" />
+<meta property="og:site_name" content="HCLStudio" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:url" content="https://www.labdrop.top/en/lanshare-guide.html" />
+<meta property="og:title" content="LanShare Usage Guide" />
+<meta property="og:description" content="A complete guide from download and first launch to WebDAV, share links, and security settings." />
+<meta property="og:type" content="article" />
+<meta property="og:image" content="https://www.labdrop.top/assets/og.png" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="640" />
+<meta property="og:image:alt" content="HCLStudio portfolio banner" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="LanShare Usage Guide" />
+<meta name="twitter:description" content="Download and first launch, shared folders, WebDAV, share links, HTTPS, and CLI reference." />
+<meta name="twitter:image" content="https://www.labdrop.top/assets/og.png" />
+<link rel="icon" href="../assets/avatar.png" />
+<link rel="apple-touch-icon" href="../assets/avatar.png" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"LanShare Usage Guide","inLanguage":"en","url":"https://www.labdrop.top/en/lanshare-guide.html","dateModified":"2026-12-15","author":{"@type":"Organization","name":"HCLStudio"},"about":{"@type":"SoftwareApplication","name":"LanShare","softwareVersion":"4.33.0","operatingSystem":"Windows x64","codeRepository":"https://github.com/HCLLVHM/lanshare"}}
+</script>
+<link rel="stylesheet" href="../style.css?v=20261215b" />
+</head>
+<body>
+<div id="top"></div>
+<div class="progress" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="index.html" aria-label="HCLStudio home">
+      <span class="brand-mark" aria-hidden="true">H</span>
+      <span class="brand-text">HCLStudio</span>
+    </a>
+    <nav class="nav" aria-label="Page navigation">
+      <a href="index.html#about">About</a>
+      <a class="active" href="index.html#work">Work</a>
+      <a href="index.html#stack">Stack</a>
+      <a href="index.html#log">Log</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <a class="gh" href="https://github.com/HCLLVHM" target="_blank" rel="noopener">GitHub</a>
+    <a class="lang" href="../lanshare-guide.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+  </div>
+</header>
+
+<main id="main" class="guide-page">
+  <div class="wrap">
+    <a class="backlink" href="lanshare.html">← Back to LanShare details</a>
+    <header class="guide-head">
+      <p class="guide-kicker">USAGE GUIDE / LANSHARE GUIDE</p>
+      <h1 class="guide-title">LanShare Usage Guide</h1>
+      <p class="guide-lead">From download and first launch to shared folders, member permissions, WebDAV mounting, temporary shares, and security settings — all on one page.</p>
+      <div class="guide-actions">
+        <a class="btn btn-solid" href="https://github.com/HCLLVHM/lanshare/releases/download/v4.33.0/LanShare-4.33.0.exe" target="_blank" rel="noopener">Download v4.33.0</a>
+        <a class="btn" href="lanshare.html">Project details</a>
+        <a class="btn" href="https://github.com/HCLLVHM/lanshare" target="_blank" rel="noopener">GitHub repository</a>
+        <a class="btn" href="https://github.com/HCLLVHM/lanshare/releases" target="_blank" rel="noopener">All releases</a>
+      </div>
+      <dl class="case-meta">
+        <div><dt>Applies to</dt><dd>4.33.0</dd></div>
+        <div><dt>Runs as</dt><dd>Windows x64 exe · Python 3.10+ source</dd></div>
+        <div><dt>Default port</dt><dd>8765</dd></div>
+      </dl>
+    </header>
+
+    <div class="guide-layout">
+      <aside class="guide-toc" aria-label="Contents">
+        <h2>Contents</h2>
+        <ol>
+          <li><a href="#prepare">Preparation</a></li>
+          <li><a href="#first-run">Download &amp; first launch</a></li>
+          <li><a href="#desktop">Desktop app</a></li>
+          <li><a href="#mounts">Shared folders &amp; permissions</a></li>
+          <li><a href="#members">Members &amp; login security</a></li>
+          <li><a href="#browser">Browser access</a></li>
+          <li><a href="#webdav">WebDAV mounting</a></li>
+          <li><a href="#shares">Share links &amp; recycle bin</a></li>
+          <li><a href="#https-backup">HTTPS &amp; backups</a></li>
+          <li><a href="#config">Config &amp; data directory</a></li>
+          <li><a href="#cli">Command-line reference</a></li>
+          <li><a href="#faq">FAQ &amp; security tips</a></li>
+        </ol>
+      </aside>
+
+      <div class="guide-body">
+        <section class="guide-section" id="prepare">
+          <h2><span class="num">01</span>Preparation</h2>
+          <p>LanShare turns a Windows PC into a local file server. Other devices on the same LAN can open it in a browser or connect over WebDAV.</p>
+          <ul>
+            <li><b>Server PC</b>: the single-file exe runs on Windows 10 / 11 x64; you can also install Python 3.10+ and run it from source.</li>
+            <li><b>Client devices</b>: a modern browser on a phone, tablet, or PC. Add a WebDAV client if you want to read and write it like a local drive.</li>
+            <li><b>Network</b>: the server and clients are on the same WiFi or wired LAN, and devices are allowed to talk to each other.</li>
+            <li><b>Port</b>: <code>8765</code> by default; change it in the first-run wizard or settings if it's taken.</li>
+            <li><b>Download source</b>: get the packaged app from <a href="https://github.com/HCLLVHM/lanshare/releases" target="_blank" rel="noopener">GitHub Releases</a>.</li>
+          </ul>
+          <p class="guide-note">Windows Firewall may prompt the first time the port is opened. Allow access on <b>Private networks</b>, otherwise phones and other computers won't be able to connect.</p>
+        </section>
+
+        <section class="guide-section" id="first-run">
+          <h2><span class="num">02</span>Download &amp; first launch</h2>
+          <h3>Run the single-file build</h3>
+          <ol class="guide-steps">
+            <li>Download <code>LanShare-4.33.0.exe</code> from Releases, place it in a folder where you want to keep the data long term, and double-click it.</li>
+            <li>If Windows SmartScreen warns about an unknown publisher, confirm the file came from this repository's Releases and choose to run it anyway.</li>
+            <li>The first launch opens a wizard with three steps: <b>choose a shared folder → set the port → create an admin account</b> (username and password; you can also skip this).</li>
+            <li>Click <b>Start</b> in the desktop app. The address appears at the top; click <b>Open browser</b> to open the web UI.</li>
+          </ol>
+          <p>If you skip creating the admin, LanShare generates a random admin password and shows it in the console or a dialog. Note it down, then change it under <b>Members</b> after signing in.</p>
+          <h3>Where data is stored</h3>
+          <p>The single-file build keeps config, accounts, shared files, recycle bin, and logs in the <b>same folder as the exe</b>. Copy the whole folder to move all settings. Set the <code>LANSHARE_DATA_DIR</code> environment variable to use a different data directory.</p>
+          <h3>Run from source</h3>
+          <pre class="guide-code"><code>pip install -r requirements.txt
+python main.py            # desktop app; starts the service by default
+python main.py --server   # headless server only</code></pre>
+          <p>Running from source requires Python 3.10+. Headless mode is useful on a server or in a startup script; use <code>--log-file</code> to send logs to a file.</p>
+        </section>
+
+        <section class="guide-section" id="desktop">
+          <h2><span class="num">03</span>Desktop app</h2>
+          <p>The desktop app is a native Tkinter window. It starts and stops the service, manages shared locations and accounts, and shows audit and logs. Closing the window can minimize it to the system tray so it keeps running.</p>
+          <div class="guide-table-wrap">
+            <table class="guide-table">
+              <thead><tr><th>Area</th><th>Purpose</th></tr></thead>
+              <tbody>
+                <tr><td>Top toolbar</td><td>Start / stop service, open browser, copy the access address, show the QR code, copy the WebDAV entry and IP, mDNS hostname, and Nearby devices discovery.</td></tr>
+                <tr><td>Overview</td><td>View and manage shared locations; the bottom bar shows current uploads / downloads / active connections and the local address.</td></tr>
+                <tr><td>Settings</td><td>Port, language, HTTPS, rate limits, login requirement, LAN restriction, backups, and more.</td></tr>
+                <tr><td>Members</td><td>Add accounts, change roles, rename, reset passwords, sign sessions out, and manage TOTP two-factor authentication.</td></tr>
+                <tr><td>Audit</td><td>Review activity; supports export and optional HMAC signing to detect tampering.</td></tr>
+                <tr><td>Shares</td><td>Manage temporary share links, see visit stats, and show QR codes.</td></tr>
+                <tr><td>Logs</td><td>Live server access logs for troubleshooting connections and permissions.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="guide-section" id="mounts">
+          <h2><span class="num">04</span>Shared folders &amp; permissions</h2>
+          <p>In <b>Overview → Shared locations</b>, click <b>Add</b> or <b>Edit</b> to configure a folder. Each shared location has an alias, a local path, and a mode:</p>
+          <div class="guide-table-wrap">
+            <table class="guide-table">
+              <thead><tr><th>Mode</th><th>Description</th></tr></thead>
+              <tbody>
+                <tr><td><code>rw</code> Read-write</td><td>Browse, upload, download, rename, move, and delete files.</td></tr>
+                <tr><td><code>ro</code> Read-only</td><td>Browse and download only; the shared folder can't be modified.</td></tr>
+                <tr><td><code>drop</code> Drop box</td><td>Others can upload files but can't see what's already in the box — handy for collecting assignments, sample photos, and similar.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>With multiple shared locations, the web home page first shows a mount picker; aliases appear in the list and addresses. After changing or removing a shared location, refresh the page to see the change; removing a shared location only removes the share entry.</p>
+        </section>
+
+        <section class="guide-section" id="members">
+          <h2><span class="num">05</span>Members &amp; login security</h2>
+          <p>LanShare requires login by default. The admin created at first launch has full management permissions; add other accounts and assign roles under <b>Members</b>:</p>
+          <ul>
+            <li><b>admin</b>: manages shared locations, settings, members, and shares — full permissions.</li>
+            <li><b>editor</b>: can upload, modify, and delete files in shared locations that allow writes.</li>
+            <li><b>viewer</b>: mainly browses and downloads; cannot write files.</li>
+          </ul>
+          <p>The Members page supports renaming, password reset, role changes, and viewing or signing out sessions. Admins can also enable <b>TOTP two-factor authentication</b> for accounts or use device approval to control new devices.</p>
+          <p class="guide-note"><b>Forgot the admin password?</b> On the server PC, open the LanShare window, go to <b>Members</b>, select the account, and reset its password.</p>
+          <p>For trusted-LAN-only use, keep <code>require_login</code> and <code>lan_only</code> enabled in settings. If access from other networks is needed, adjust according to your setup and enable HTTPS.</p>
+        </section>
+
+        <section class="guide-section" id="browser">
+          <h2><span class="num">06</span>Browser access</h2>
+          <ol class="guide-steps">
+            <li>Make sure <b>Start</b> has been clicked in the desktop app and the top bar shows the service running and its address.</li>
+            <li>On any device on the same LAN, open <code>http://&lt;LAN IP&gt;:8765/</code>; the desktop app's <b>Open browser</b> and address box fill in a reachable address automatically.</li>
+            <li>You can also click <b>QR code</b> and scan it with a phone (the QR code always uses the IP, which is the most reliable).</li>
+            <li>After signing in, browse, upload, or download according to the account's role.</li>
+          </ol>
+          <p>The web UI supports uploads (chunked, resumable), downloads (Range resume), move / copy, rename, new folders, and batch packing. Search covers current-folder filtering, global filename search, and optional full-text search. Chinese / English / Tiếng Việt can be switched at the top right of the web UI and in the desktop settings.</p>
+          <p>With a hostname alias, the address is <code>http://&lt;hostname&gt;.local:8765/</code>; if the device can't resolve <code>.local</code>, it falls back to the IP automatically. For phone QR scanning, use the IP directly.</p>
+        </section>
+
+        <section class="guide-section" id="webdav">
+          <h2><span class="num">07</span>WebDAV mounting</h2>
+          <p>When WebDAV is enabled, Windows Explorer, rclone, WinSCP, and similar clients can mount shared folders as a network drive. Entry point:</p>
+          <pre class="guide-code"><code>http://&lt;LAN IP&gt;:8765/dav/</code></pre>
+          <p>The desktop top bar has a <b>WebDAV</b> button that copies the current entry; the address changes if you change the port or enable HTTPS.</p>
+          <h3>Windows Explorer</h3>
+          <p>Windows Map Network Drive only sends Basic credentials over HTTPS by default. For plain HTTP, set the registry value <code>BasicAuthLevel</code> to <code>2</code> (run in an administrator PowerShell or Command Prompt, then restart the WebClient service or reboot):</p>
+          <pre class="guide-code"><code>reg add "HKLM\SYSTEM\CurrentControlSet\Services\WebClient\Parameters" /v BasicAuthLevel /t REG_DWORD /d 2 /f
+net stop WebClient
+net start WebClient</code></pre>
+          <p>If you'd rather not touch the registry, use rclone / WinSCP / a mobile file manager, or enable HTTPS in LanShare and then map the drive in Explorer.</p>
+        </section>
+
+        <section class="guide-section" id="shares">
+          <h2><span class="num">08</span>Share links &amp; recycle bin</h2>
+          <h3>Temporary share links</h3>
+          <p>Create a temporary share link for a single file in the web UI or desktop app. Set an access password, expiry, download limit, and view limit, and keep access stats. The share page includes a QR code, handy for sending a file to a colleague or phone without giving out the server account.</p>
+          <h3>Recycle bin</h3>
+          <p>Deleted files go to <code>trash/</code> in the program data directory. Admins can restore, permanently delete, or empty the recycle bin. By default files are kept for 30 days and auto-cleaned when the total reaches 5 GB. The matching config keys are <code>trash_days</code> and <code>trash_max_mb</code>.</p>
+          <h3>Search</h3>
+          <p>The files page supports current-folder filtering and global filename search, with optional full-text search.</p>
+        </section>
+
+        <section class="guide-section" id="https-backup">
+          <h2><span class="num">09</span>HTTPS &amp; backups</h2>
+          <h3>Enable HTTPS</h3>
+          <p>Turn on <b>HTTPS</b> in desktop settings and the app generates a self-signed certificate under <code>certs/</code> in the data directory (when running from source, install the optional dependency with <code>pip install cryptography</code>). You can also place your own PEM certificate paths in the <code>tls_cert</code> and <code>tls_key</code> config keys.</p>
+          <p class="guide-note warn">Browsers warn about self-signed certificates on first visit — this is expected; trust the certificate manually on the client to continue. Phones also need to confirm trust on first visit. If your organization has a trusted certificate, use its PEM files instead.</p>
+          <h3>Backup &amp; migration</h3>
+          <p>The desktop app provides a configuration backup entry, and scheduled backups keep a configurable number of copies. The most complete backup is to stop the service and copy the entire data directory (<code>server_config.json</code>, <code>users.db</code>, <code>shares.json</code>, <code>share/</code>, <code>trash/</code>, and <code>certs/</code>). Put it back in place on another PC to move everything.</p>
+        </section>
+
+        <section class="guide-section" id="config">
+          <h2><span class="num">10</span>Config &amp; data directory</h2>
+          <p>The config file is <code>server_config.json</code> in the data directory. Common fields:</p>
+          <pre class="guide-code"><code>{
+  "port": 8765,
+  "mounts": [
+    {"alias": "", "path": "D:\\share", "mode": "rw"}
+  ],
+  "language": "zh",
+  "prefer_alias": true,
+  "mdns_hostname": "your-pc",
+  "webdav_enabled": true,
+  "tls_enabled": false,
+  "tls_cert": "",
+  "tls_key": "",
+  "trash_days": 30,
+  "trash_max_mb": 5120,
+  "rate_limit_mbps": 0,
+  "rate_night_mbps": 0,
+  "rate_night_start": "23:00",
+  "rate_night_end": "08:00",
+  "require_login": true,
+  "lan_only": true
+}</code></pre>
+          <p>Common files in the data directory:</p>
+          <div class="guide-table-wrap">
+            <table class="guide-table">
+              <thead><tr><th>File / folder</th><th>Contents</th></tr></thead>
+              <tbody>
+                <tr><td><code>server_config.json</code></td><td>Port, shared locations, feature switches, rate limits, and other settings.</td></tr>
+                <tr><td><code>users.db</code></td><td>Accounts, password hashes, roles, and two-factor data.</td></tr>
+                <tr><td><code>shares.json</code></td><td>Temporary share links with limits and stats.</td></tr>
+                <tr><td><code>audit.jsonl</code></td><td>Structured audit log (rotates after 5 MB).</td></tr>
+                <tr><td><code>filemeta.json</code></td><td>File metadata.</td></tr>
+                <tr><td><code>share/</code>, <code>trash/</code>, <code>tmp/</code>, <code>certs/</code></td><td>Shared files, recycle bin, temporary upload chunks, and certificates.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Use the <code>LANSHARE_DATA_DIR</code> environment variable to point the whole data directory elsewhere, for example <code>D:\LanShareData</code>.</p>
+        </section>
+
+        <section class="guide-section" id="cli">
+          <h2><span class="num">11</span>Command-line reference</h2>
+          <p>The source entry point is <code>main.py</code>; the packaged exe accepts the same arguments. Common commands:</p>
+          <div class="guide-table-wrap">
+            <table class="guide-table">
+              <thead><tr><th>Command</th><th>Purpose</th></tr></thead>
+              <tbody>
+                <tr><td><code>python main.py</code></td><td>Open the desktop app and manage the service.</td></tr>
+                <tr><td><code>python main.py --server</code></td><td>Run the server only, with no desktop window.</td></tr>
+                <tr><td><code>python main.py --data-dir DIR</code></td><td>Use DIR as the data directory (same as <code>LANSHARE_DATA_DIR</code>).</td></tr>
+                <tr><td><code>--port 8765</code></td><td>Override the port in server mode.</td></tr>
+                <tr><td><code>--share DIR</code></td><td>Override the shared folder in server mode.</td></tr>
+                <tr><td><code>--log-file FILE</code></td><td>Write server logs to FILE.</td></tr>
+                <tr><td><code>--list-users</code></td><td>List existing users.</td></tr>
+                <tr><td><code>--add-user NAME --role admin</code></td><td>Add a user (role choices: <code>admin</code> / <code>viewer</code>; omit <code>--password</code> to enter it interactively).</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="guide-section" id="faq">
+          <h2><span class="num">12</span>FAQ &amp; security tips</h2>
+          <h3>Other devices can't open the page</h3>
+          <ul>
+            <li>Confirm the desktop top bar shows the service running, and check the IP and port in the address.</li>
+            <li>Confirm the client and server are on the same LAN; guest WiFi or AP isolation can block device-to-device traffic.</li>
+            <li>Allow LanShare through Windows Firewall on private networks, or open the port.</li>
+          </ul>
+          <h3>Port in use / service won't start</h3>
+          <ul>
+            <li>Change the port to another free value (for example 18765) in <b>Settings</b>, save, then restart the service.</li>
+            <li>Check the <b>Logs</b> tab; in headless mode check <code>server.log</code> or the file given to <code>--log-file</code>.</li>
+          </ul>
+          <h3>WebDAV authentication fails</h3>
+          <p>Windows Explorer over plain HTTP needs the <code>BasicAuthLevel=2</code> setting above; alternatively use HTTPS, rclone, WinSCP, or a mobile file manager.</p>
+          <h3>Phone QR code won't open</h3>
+          <p>The QR code always uses the IP address. Make sure the phone is on the same subnet and the firewall allows the port. Some routers enable client isolation, which must be disabled for devices to reach each other.</p>
+          <h3>HTTPS certificate warning</h3>
+          <p>The generated certificate is self-signed and must be trusted manually on each client; or replace it with your own trusted certificate in the config.</p>
+          <h3>Security tips</h3>
+          <ul>
+            <li>Change the admin password right after signing in, and give accounts the least privilege they need.</li>
+            <li>Only share folders with people on a trusted LAN; keep <code>lan_only</code> enabled and avoid exposing the port to the public internet.</li>
+            <li>For cross-device access or stronger security, enable HTTPS and TOTP, and review the audit log regularly.</li>
+            <li>Make sure usage complies with your organization's network and data policies.</li>
+          </ul>
+          <p class="guide-note">This page applies to LanShare 4.33.0; see the <a href="https://github.com/HCLLVHM/lanshare" target="_blank" rel="noopener">GitHub repository README and CHANGELOG</a> for the latest details and version changes.</p>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>© <span id="year">2026</span> HCLStudio</span>
+    <span class="sep">/</span>
+    <a href="lanshare.html">LanShare details</a>
+    <span class="sep">/</span>
+    <a href="https://github.com/HCLLVHM/lanshare" target="_blank" rel="noopener">LanShare repository</a>
+    <span class="sep">/</span>
+    <a href="https://github.com/HCLLVHM/HCLLVHM.github.io" target="_blank" rel="noopener">Site source</a>
+  </div>
+</footer>
+
+<a class="totop" href="#top" aria-label="Back to top">↑</a>
+<script src="../script.js?v=20261215b"></script>
+</body>
+</html>

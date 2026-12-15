@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LanShare 使用说明 — 局域网文件共享 · HCLStudio</title>
+<meta name="description" content="LanShare 4.33.0 使用说明：下载与首次启动、共享目录模式、成员与角色、浏览器访问、WebDAV 挂载、分享链接、HTTPS、配置文件、命令行与常见问题。" />
+<meta name="author" content="HCLStudio" />
+<meta name="theme-color" content="#060a12" />
+<meta name="robots" content="index,follow,max-image-preview:large" />
+<link rel="canonical" href="https://www.labdrop.top/lanshare-guide.html" />
+<link rel="alternate" hreflang="zh-CN" href="https://www.labdrop.top/lanshare-guide.html" />
+<link rel="alternate" hreflang="en" href="https://www.labdrop.top/en/lanshare-guide.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.labdrop.top/lanshare-guide.html" />
+<meta property="og:site_name" content="HCLStudio" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:url" content="https://www.labdrop.top/lanshare-guide.html" />
+<meta property="og:title" content="LanShare 使用说明" />
+<meta property="og:description" content="从下载、首次启动到 WebDAV、分享链接和安全设置的完整使用说明。" />
+<meta property="og:type" content="article" />
+<meta property="og:image" content="https://www.labdrop.top/assets/og.png" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="640" />
+<meta property="og:image:alt" content="HCLStudio 个人主页横幅" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="LanShare 使用说明" />
+<meta name="twitter:description" content="下载与首次启动、共享目录、WebDAV、分享链接、HTTPS 与命令行参考。" />
+<meta name="twitter:image" content="https://www.labdrop.top/assets/og.png" />
+<link rel="icon" href="assets/avatar.png" />
+<link rel="apple-touch-icon" href="assets/avatar.png" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"LanShare 使用说明","inLanguage":"zh-CN","url":"https://www.labdrop.top/lanshare-guide.html","dateModified":"2026-12-15","author":{"@type":"Organization","name":"HCLStudio"},"about":{"@type":"SoftwareApplication","name":"LanShare","softwareVersion":"4.33.0","operatingSystem":"Windows x64","codeRepository":"https://github.com/HCLLVHM/lanshare"}}
+</script>
+<link rel="stylesheet" href="style.css?v=20261215b" />
+</head>
+<body>
+<div id="top"></div>
+<div class="progress" aria-hidden="true"></div>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="index.html" aria-label="HCLStudio 首页">
+      <span class="brand-mark" aria-hidden="true">H</span>
+      <span class="brand-text">HCLStudio</span>
+    </a>
+    <nav class="nav" aria-label="页面导航">
+      <a href="index.html#about">关于</a>
+      <a class="active" href="index.html#work">作品</a>
+      <a href="index.html#stack">技术栈</a>
+      <a href="index.html#log">动态</a>
+      <a href="index.html#contact">联系</a>
+    </nav>
+    <a class="gh" href="https://github.com/HCLLVHM" target="_blank" rel="noopener">GitHub</a>
+    <a class="lang" href="en/lanshare-guide.html" hreflang="en" lang="en">EN</a>
+  </div>
+</header>
+
+<main id="main" class="guide-page">
+  <div class="wrap">
+    <a class="backlink" href="lanshare.html">← 返回 LanShare 项目详情</a>
+    <header class="guide-head">
+      <p class="guide-kicker">使用说明 / LANSHARE GUIDE</p>
+      <h1 class="guide-title">LanShare 使用说明</h1>
+      <p class="guide-lead">从下载安装、首次启动，到共享目录、成员权限、WebDAV 挂载、临时分享与安全设置，一页讲清楚。</p>
+      <div class="guide-actions">
+        <a class="btn btn-solid" href="https://github.com/HCLLVHM/lanshare/releases/download/v4.33.0/LanShare-4.33.0.exe" target="_blank" rel="noopener">下载 v4.33.0</a>
+        <a class="btn" href="lanshare.html">项目详情</a>
+        <a class="btn" href="https://github.com/HCLLVHM/lanshare" target="_blank" rel="noopener">GitHub 仓库</a>
+        <a class="btn" href="https://github.com/HCLLVHM/lanshare/releases" target="_blank" rel="noopener">全部版本</a>
+      </div>
+      <dl class="case-meta">
+        <div><dt>适用版本</dt><dd>4.33.0</dd></div>
+        <div><dt>运行方式</dt><dd>Windows x64 exe · 源码 Python 3.10+</dd></div>
+        <div><dt>默认端口</dt><dd>8765</dd></div>
+      </dl>
+    </header>
+
+    <div class="guide-layout">
+      <aside class="guide-toc" aria-label="目录">
+        <h2>目录</h2>
+        <ol>
+          <li><a href="#prepare">准备工作</a></li>
+          <li><a href="#first-run">下载与首次启动</a></li>
+          <li><a href="#desktop">桌面端界面</a></li>
+          <li><a href="#mounts">共享目录与权限</a></li>
+          <li><a href="#members">成员与登录安全</a></li>
+          <li><a href="#browser">浏览器端使用</a></li>
+          <li><a href="#webdav">WebDAV 挂载</a></li>
+          <li><a href="#shares">分享链接与回收站</a></li>
+          <li><a href="#https-backup">HTTPS 与备份</a></li>
+          <li><a href="#config">配置文件与数据目录</a></li>
+          <li><a href="#cli">命令行参考</a></li>
+          <li><a href="#faq">常见问题与安全建议</a></li>
+        </ol>
+      </aside>
+
+      <div class="guide-body">
+        <section class="guide-section" id="prepare">
+          <h2><span class="num">01</span>准备工作</h2>
+          <p>LanShare 把一台 Windows 电脑变成本地文件服务器，其他设备只要在同一局域网内，用浏览器或 WebDAV 客户端就能访问。</p>
+          <ul>
+            <li><b>服务端电脑</b>：Windows 10 / 11 x64 可直接运行单文件 exe；也可以安装 Python 3.10+ 从源码运行。</li>
+            <li><b>访问端</b>：手机、平板或电脑上的现代浏览器；需要像本地磁盘一样读写时，再准备 WebDAV 客户端。</li>
+            <li><b>网络</b>：服务端与访问端连接同一个 WiFi 或有线局域网，并允许设备之间互相访问。</li>
+            <li><b>端口</b>：默认使用 <code>8765</code>，被占用时可在首次向导或设置里修改。</li>
+            <li><b>下载来源</b>：建议只从 <a href="https://github.com/HCLLVHM/lanshare/releases" target="_blank" rel="noopener">GitHub Releases</a> 获取打包好的程序。</li>
+          </ul>
+          <p class="guide-note">首次监听端口时，Windows 防火墙可能弹出提示。请允许「专用网络」访问，否则手机或其他电脑会连不上。</p>
+        </section>
+
+        <section class="guide-section" id="first-run">
+          <h2><span class="num">02</span>下载与首次启动</h2>
+          <h3>运行单文件版</h3>
+          <ol class="guide-steps">
+            <li>从 Releases 下载 <code>LanShare-4.33.0.exe</code>，放到一个准备长期保存数据的目录，双击运行。</li>
+            <li>如果 Windows SmartScreen 提示未知发布者，请先确认文件来自本仓库 Releases，再选择继续运行。</li>
+            <li>首次启动会出现向导，三步完成：<b>选择共享目录 → 设置端口 → 创建管理员账号</b>（填写管理员用户名与密码；也可以跳过）。</li>
+            <li>点击桌面端的「启动服务」，顶部会显示访问地址；之后点击「打开浏览器」即可进入网页端。</li>
+          </ol>
+          <p>如果跳过了管理员创建，LanShare 会生成一个随机管理员密码，并在控制台或弹窗中显示。先记下它，登录后到「成员」里改成自己的密码即可。</p>
+          <h3>数据放在哪里</h3>
+          <p>单文件版默认把配置、账号、共享文件、回收站和日志都保存在 <b>exe 所在目录</b>；整个目录拷走就能迁移全部设置。也可以用环境变量 <code>LANSHARE_DATA_DIR</code> 指定其他数据目录。</p>
+          <h3>从源码运行</h3>
+          <pre class="guide-code"><code>pip install -r requirements.txt
+python main.py            # 打开桌面端，默认从这里启动服务
+python main.py --server   # 只运行服务端（无界面）</code></pre>
+          <p>源码运行需要 Python 3.10+。无界面模式常用在服务器或开机启动脚本里；日志可配合 <code>--log-file</code> 指定文件。</p>
+        </section>
+
+        <section class="guide-section" id="desktop">
+          <h2><span class="num">03</span>桌面端界面</h2>
+          <p>桌面端是一个原生 Tkinter 窗口，负责启动和停止服务、管理共享位置与账号、查看审计与日志。关闭窗口可以选择最小化到系统托盘继续运行。</p>
+          <div class="guide-table-wrap">
+            <table class="guide-table">
+              <thead><tr><th>区域</th><th>用途</th></tr></thead>
+              <tbody>
+                <tr><td>顶部工具栏</td><td>启动 / 停止服务、打开浏览器、复制访问地址、显示二维码、复制 WebDAV 入口、复制 IP、mDNS 域名与「附近设备」发现。</td></tr>
+                <tr><td>概览</td><td>查看和管理共享位置，底部显示当前上传 / 下载 / 活跃连接数与本机地址。</td></tr>
+                <tr><td>设置</td><td>修改端口、语言、HTTPS、限速、登录要求、局域网限制、备份等选项。</td></tr>
+                <tr><td>成员</td><td>添加账号、切换角色、重命名、重置密码、踢下线、管理 TOTP 两步验证。</td></tr>
+                <tr><td>审计</td><td>查看操作记录；支持导出，可启用 HMAC 签名防篡改。</td></tr>
+                <tr><td>分享</td><td>管理临时分享链接，查看访问统计与二维码。</td></tr>
+                <tr><td>日志</td><td>实时查看服务访问日志，排查连接和权限问题。</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="guide-section" id="mounts">
+          <h2><span class="num">04</span>共享目录与权限</h2>
+          <p>在「概览 → 共享位置」点击「添加」或「编辑」即可配置目录。每个共享位置包含别名、本地路径和模式：</p>
+          <div class="guide-table-wrap">
+            <table class="guide-table">
+              <thead><tr><th>模式</th><th>说明</th></tr></thead>
+              <tbody>
+                <tr><td><code>rw</code> 读写</td><td>可以浏览、上传、下载、重命名、移动和删除文件。</td></tr>
+                <tr><td><code>ro</code> 只读</td><td>只能浏览与下载，不能修改共享目录内容。</td></tr>
+                <tr><td><code>drop</code> 投递箱</td><td>允许别人上传文件，但看不到投递箱里已有的内容，适合收作业、收样品照片等。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>有多个共享位置时，网页首页会先显示挂载点选择页；别名会显示在列表和地址中。修改或移除共享位置后，刷新网页即可看到变化；移除共享位置只是取消共享入口。</p>
+        </section>
+
+        <section class="guide-section" id="members">
+          <h2><span class="num">05</span>成员与登录安全</h2>
+          <p>LanShare 默认开启登录。首次启动创建的管理员拥有全部管理权限，可以在「成员」里添加其他账号并分配角色：</p>
+          <ul>
+            <li><b>admin（管理员）</b>：管理共享位置、设置、成员与分享，拥有完整权限。</li>
+            <li><b>editor（编辑者）</b>：可以在允许写入的共享位置上传、修改和删除文件。</li>
+            <li><b>viewer（查看者）</b>：以浏览和下载为主，不能写入文件。</li>
+          </ul>
+          <p>成员页支持重命名、重置密码、修改角色、查看并踢出登录会话。管理员还可以为账号开启 <b>TOTP 两步验证</b>，或使用设备审批控制新设备接入。</p>
+          <p class="guide-note"><b>忘记管理员密码？</b>在服务器电脑上打开 LanShare 窗口，进入「成员」，选择对应账号重置密码即可。</p>
+          <p>如果只在可信局域网内使用，可在设置里保持 <code>require_login</code> 和 <code>lan_only</code> 为开启状态；需要从其他网段访问时再按实际情况调整，并建议同时启用 HTTPS。</p>
+        </section>
+
+        <section class="guide-section" id="browser">
+          <h2><span class="num">06</span>浏览器端使用</h2>
+          <ol class="guide-steps">
+            <li>确认桌面端已经点击「启动服务」，顶部显示运行中与访问地址。</li>
+            <li>同一局域网内的设备打开 <code>http://&lt;局域网 IP&gt;:8765/</code>；桌面端「打开浏览器」和顶部地址框会自动填入可访问地址。</li>
+            <li>也可以点击「二维码」，让手机直接扫码打开（二维码固定使用 IP，最稳定）。</li>
+            <li>登录后根据账号角色浏览、上传或下载文件。</li>
+          </ol>
+          <p>网页端支持上传（大文件分片、断线续传）、下载（Range 续传）、移动 / 复制、重命名、新建文件夹与批量打包；搜索支持当前目录过滤、全盘文件名搜索和可选的全文搜索。网页右上角和桌面端设置里都可以切换中文 / English / Tiếng Việt。</p>
+          <p>使用主机名别名时，地址形如 <code>http://&lt;主机名&gt;.local:8765/</code>；如果当前设备无法解析 <code>.local</code>，会自动回落为 IP 地址。手机扫码场景建议直接使用 IP。</p>
+        </section>
+
+        <section class="guide-section" id="webdav">
+          <h2><span class="num">07</span>WebDAV 挂载</h2>
+          <p>开启 WebDAV 后，可以在资源管理器、rclone、WinSCP 等客户端里把共享目录挂载成网络盘。入口地址：</p>
+          <pre class="guide-code"><code>http://&lt;局域网 IP&gt;:8765/dav/</code></pre>
+          <p>桌面端顶部提供「WebDAV」按钮，可以直接复制当前入口；修改端口或开启 HTTPS 后，地址会相应变化。</p>
+          <h3>Windows 资源管理器</h3>
+          <p>Windows 的「映射网络驱动器」默认只对 HTTPS 发送 Basic 凭据。若使用纯 HTTP，需要把注册表项 <code>BasicAuthLevel</code> 设为 <code>2</code>（管理员 PowerShell 或命令提示符执行，然后重启 WebClient 服务或重启电脑）：</p>
+          <pre class="guide-code"><code>reg add "HKLM\SYSTEM\CurrentControlSet\Services\WebClient\Parameters" /v BasicAuthLevel /t REG_DWORD /d 2 /f
+net stop WebClient
+net start WebClient</code></pre>
+          <p>不想修改注册表时，可以改用 rclone / WinSCP / 手机文件管理器，或者在 LanShare 中开启 HTTPS 后再用资源管理器挂载。</p>
+        </section>
+
+        <section class="guide-section" id="shares">
+          <h2><span class="num">08</span>分享链接与回收站</h2>
+          <h3>临时分享链接</h3>
+          <p>在网页端或桌面端为单个文件生成临时分享链接，可以设置访问密码、有效期、下载次数与查看次数，并保留访问统计。分享页自带二维码，适合发给同事或手机扫码领取，不必把服务器账号给对方。</p>
+          <h3>回收站</h3>
+          <p>删除的文件会进入程序数据目录下的 <code>trash/</code>。管理员可以恢复、永久删除或清空回收站；默认保留 30 天、总容量达到 5 GB 时自动清理。对应配置项是 <code>trash_days</code> 与 <code>trash_max_mb</code>。</p>
+          <h3>搜索</h3>
+          <p>文件页面支持当前目录过滤和全盘文件名搜索；开启后也可以做全文搜索。</p>
+        </section>
+
+        <section class="guide-section" id="https-backup">
+          <h2><span class="num">09</span>HTTPS 与备份</h2>
+          <h3>开启 HTTPS</h3>
+          <p>在桌面端设置里打开「HTTPS」，程序会在数据目录的 <code>certs/</code> 下自动生成自签证书（源码运行时需要安装可选依赖 <code>pip install cryptography</code>）。也可以把自己的 PEM 证书路径填入配置项的 <code>tls_cert</code> 与 <code>tls_key</code>。</p>
+          <p class="guide-note warn">自签证书首次访问时浏览器会警告，这是正常现象；需要在客户端手动信任证书后继续。手机端首次访问同样需要确认信任。若单位已有可信证书，建议替换为自有 PEM 证书。</p>
+          <h3>备份与迁移</h3>
+          <p>桌面端提供配置备份入口，并可按设置进行定时备份、保留指定份数。最彻底的备份方式是停止服务后，直接复制整个数据目录（包含 <code>server_config.json</code>、<code>users.db</code>、<code>shares.json</code>、<code>share/</code>、<code>trash/</code> 与 <code>certs/</code>），换电脑后放回同位置即可。</p>
+        </section>
+
+        <section class="guide-section" id="config">
+          <h2><span class="num">10</span>配置文件与数据目录</h2>
+          <p>配置文件是数据目录下的 <code>server_config.json</code>，常用字段如下：</p>
+          <pre class="guide-code"><code>{
+  "port": 8765,
+  "mounts": [
+    {"alias": "", "path": "D:\\share", "mode": "rw"}
+  ],
+  "language": "zh",
+  "prefer_alias": true,
+  "mdns_hostname": "your-pc",
+  "webdav_enabled": true,
+  "tls_enabled": false,
+  "tls_cert": "",
+  "tls_key": "",
+  "trash_days": 30,
+  "trash_max_mb": 5120,
+  "rate_limit_mbps": 0,
+  "rate_night_mbps": 0,
+  "rate_night_start": "23:00",
+  "rate_night_end": "08:00",
+  "require_login": true,
+  "lan_only": true
+}</code></pre>
+          <p>数据目录中的常见文件如下：</p>
+          <div class="guide-table-wrap">
+            <table class="guide-table">
+              <thead><tr><th>文件 / 目录</th><th>内容</th></tr></thead>
+              <tbody>
+                <tr><td><code>server_config.json</code></td><td>端口、共享位置、功能开关、限速等配置。</td></tr>
+                <tr><td><code>users.db</code></td><td>账号、密码哈希、角色与两步验证信息。</td></tr>
+                <tr><td><code>shares.json</code></td><td>临时分享链接及其访问限制与统计。</td></tr>
+                <tr><td><code>audit.jsonl</code></td><td>结构化审计日志（超过 5 MB 自动轮转）。</td></tr>
+                <tr><td><code>filemeta.json</code></td><td>文件元数据。</td></tr>
+                <tr><td><code>share/</code>、<code>trash/</code>、<code>tmp/</code>、<code>certs/</code></td><td>共享文件、回收站、上传临时分片与证书。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>可以用环境变量 <code>LANSHARE_DATA_DIR</code> 把整个数据目录指向其他位置，例如 <code>D:\LanShareData</code>。</p>
+        </section>
+
+        <section class="guide-section" id="cli">
+          <h2><span class="num">11</span>命令行参考</h2>
+          <p>源码入口是 <code>main.py</code>，打包版的 exe 也接收相同参数。常用命令：</p>
+          <div class="guide-table-wrap">
+            <table class="guide-table">
+              <thead><tr><th>命令</th><th>作用</th></tr></thead>
+              <tbody>
+                <tr><td><code>python main.py</code></td><td>打开桌面端并管理服务。</td></tr>
+                <tr><td><code>python main.py --server</code></td><td>只运行服务端，不显示桌面窗口。</td></tr>
+                <tr><td><code>python main.py --data-dir DIR</code></td><td>指定数据目录（等同于设置 <code>LANSHARE_DATA_DIR</code>）。</td></tr>
+                <tr><td><code>--port 8765</code></td><td>服务端模式下临时指定端口。</td></tr>
+                <tr><td><code>--share DIR</code></td><td>服务端模式下临时指定共享目录。</td></tr>
+                <tr><td><code>--log-file FILE</code></td><td>把服务端日志写入指定文件。</td></tr>
+                <tr><td><code>--list-users</code></td><td>列出已有用户。</td></tr>
+                <tr><td><code>--add-user NAME --role admin</code></td><td>添加用户（角色可选 <code>admin</code> / <code>viewer</code>；不填 <code>--password</code> 时交互输入密码）。</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="guide-section" id="faq">
+          <h2><span class="num">12</span>常见问题与安全建议</h2>
+          <h3>其他设备打不开页面</h3>
+          <ul>
+            <li>确认桌面端顶部显示服务运行中，并核对访问地址中的 IP 与端口。</li>
+            <li>确认访问设备与服务器在同一局域网，访客 WiFi 或 AP 隔离可能禁止设备互访。</li>
+            <li>在服务器 Windows 防火墙中允许 LanShare 的专用网络访问，或放行对应端口。</li>
+          </ul>
+          <h3>端口被占用 / 启动失败</h3>
+          <ul>
+            <li>到「设置」里把端口改成其他未占用值（例如 18765），保存后重启服务。</li>
+            <li>查看「日志」页；无界面运行时查看 <code>server.log</code> 或 <code>--log-file</code> 指定的文件。</li>
+          </ul>
+          <h3>WebDAV 认证失败</h3>
+          <p>使用纯 HTTP 的 Windows 资源管理器需要上面的 <code>BasicAuthLevel=2</code> 设置；也可以改用 HTTPS、rclone、WinSCP 或手机文件管理器。</p>
+          <h3>手机扫码打不开</h3>
+          <p>二维码固定使用 IP 地址，请确认手机与服务器处于同一网段，且防火墙已放行；部分路由器会开启客户端隔离，需要关闭后才能互访。</p>
+          <h3>HTTPS 报证书警告</h3>
+          <p>自动生成的是自签证书，客户端需要手动信任；也可以在配置里替换为自有可信证书。</p>
+          <h3>安全建议</h3>
+          <ul>
+            <li>登录后第一时间修改管理员密码，账号按最小权限分配。</li>
+            <li>只在可信局域网内向他人共享目录；开启 <code>lan_only</code>，不要随意把端口映射到公网。</li>
+            <li>需要跨设备访问或较高安全要求时，开启 HTTPS 和 TOTP，并定期查看审计日志。</li>
+            <li>使用前请确认符合所在单位的网络与数据管理规定。</li>
+          </ul>
+          <p class="guide-note">本页以 LanShare 4.33.0 为准；功能细节与版本变化以 <a href="https://github.com/HCLLVHM/lanshare" target="_blank" rel="noopener">GitHub 仓库 README 与 CHANGELOG</a> 为准。</p>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>© <span id="year">2026</span> HCLStudio</span>
+    <span class="sep">/</span>
+    <a href="lanshare.html">LanShare 详情</a>
+    <span class="sep">/</span>
+    <a href="https://github.com/HCLLVHM/lanshare" target="_blank" rel="noopener">LanShare 仓库</a>
+    <span class="sep">/</span>
+    <a href="https://github.com/HCLLVHM/HCLLVHM.github.io" target="_blank" rel="noopener">本站源码</a>
+  </div>
+</footer>
+
+<a class="totop" href="#top" aria-label="回到顶部">↑</a>
+<script src="script.js?v=20261215b"></script>
+</body>
+</html>

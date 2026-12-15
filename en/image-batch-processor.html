@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Image Batch Processor — batch editing and AI cropping · HCLStudio</title>
+<meta name="description" content="Image Batch Processor: batch resize, five crop strategies, AI smart cropping, enhancements, watermarks, and format conversion. Single-file Python + Tkinter, Chinese / English / Vietnamese UI, MIT open source." />
+<meta name="author" content="HCLStudio" />
+<meta name="theme-color" content="#060a12" />
+<meta name="robots" content="index,follow,max-image-preview:large" />
+<link rel="canonical" href="https://www.labdrop.top/en/image-batch-processor.html" />
+<link rel="alternate" hreflang="zh-CN" href="https://www.labdrop.top/image-batch-processor.html" />
+<link rel="alternate" hreflang="en" href="https://www.labdrop.top/en/image-batch-processor.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.labdrop.top/image-batch-processor.html" />
+<meta property="og:site_name" content="HCLStudio" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:url" content="https://www.labdrop.top/en/image-batch-processor.html" />
+<meta property="og:title" content="Image Batch Processor — batch editing and AI cropping" />
+<meta property="og:description" content="Batch resize, crop, enhance, watermark, and convert; local algorithms work out of the box, with optional YOLO + SAM smart cropping." />
+<meta property="og:type" content="article" />
+<meta property="og:image" content="https://www.labdrop.top/assets/og.png" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="640" />
+<meta property="og:image:alt" content="HCLStudio portfolio banner" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Image Batch Processor — batch editing and AI cropping" />
+<meta name="twitter:description" content="Single-file Python + Tkinter batch image tool with local algorithms and optional AI cropping." />
+<meta name="twitter:image" content="https://www.labdrop.top/assets/og.png" />
+<link rel="icon" href="../assets/avatar.png" />
+<link rel="apple-touch-icon" href="../assets/avatar.png" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Image Batch Processor","inLanguage":"en","operatingSystem":"Windows","softwareVersion":"V15","applicationCategory":"MultimediaApplication","license":"https://opensource.org/licenses/MIT","url":"https://www.labdrop.top/en/image-batch-processor.html","codeRepository":"https://github.com/HCLLVHM/image-batch-processor","author":{"@type":"Organization","name":"HCLStudio"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<link rel="stylesheet" href="../style.css?v=20261215b" />
+</head>
+<body>
+<div id="top"></div>
+<div class="progress" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="index.html" aria-label="HCLStudio home">
+      <span class="brand-mark" aria-hidden="true">H</span>
+      <span class="brand-text">HCLStudio</span>
+    </a>
+    <nav class="nav" aria-label="Page navigation">
+      <a href="index.html#about">About</a>
+      <a class="active" href="index.html#work">Work</a>
+      <a href="index.html#stack">Stack</a>
+      <a href="index.html#log">Log</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <a class="gh" href="https://github.com/HCLLVHM" target="_blank" rel="noopener">GitHub</a>
+    <a class="lang" href="../image-batch-processor.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+  </div>
+</header>
+
+<main id="main" class="case-page">
+  <div class="wrap">
+    <a class="backlink" href="index.html#work">← Back to work</a>
+
+    <section class="case-hero" aria-label="Project overview">
+      <div>
+        <p class="case-kicker">Open source / IMAGE BATCH PROCESSOR</p>
+        <h1 class="case-title">Image Batch Processor</h1>
+        <p class="case-lead">Process hundreds or thousands of images at once: batch resize, smart crop, enhancements, watermarks, and format conversion. A pure Python + Tkinter single-file app with local algorithms ready out of the box; add YOLO + SAM for smarter AI cropping.</p>
+        <div class="case-actions">
+          <a class="btn btn-solid" href="https://github.com/HCLLVHM/image-batch-processor" target="_blank" rel="noopener">View source</a>
+          <a class="btn" href="https://github.com/HCLLVHM/image-batch-processor/releases" target="_blank" rel="noopener">Releases</a>
+          <a class="btn" href="https://github.com/HCLLVHM/image-batch-processor/blob/main/docs/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md" target="_blank" rel="noopener">Usage guide (ZH)</a>
+        </div>
+        <dl class="case-meta">
+          <div><dt>Current version</dt><dd>V15 series</dd></div>
+          <div><dt>Runtime</dt><dd>Windows · Python 3.9+</dd></div>
+          <div><dt>License</dt><dd>MIT</dd></div>
+        </dl>
+      </div>
+      <figure class="shot">
+        <img src="../assets/screenshot-main.png" alt="Image Batch Processor V15 main window: parameter panel on the left, image preview on the right" decoding="async" />
+        <figcaption>V15 UI: configure global dimensions and crop strategy in the left tabs, preview on the right, and use shortcuts at the bottom to review each image.</figcaption>
+      </figure>
+    </section>
+  </div>
+
+  <section class="case-section" aria-labelledby="caps">
+    <div class="wrap">
+      <header class="sec-head">
+        <span class="sec-no">01</span>
+        <h2 id="caps">Core capabilities</h2>
+        <span class="sec-rule" aria-hidden="true"></span>
+      </header>
+      <div class="case-grid">
+        <article class="case-card"><span class="num">01</span><h3>Batch size &amp; format</h3><p>Output at original size, fixed dimensions (such as 800×800), or by percentage; rotate, flip, and fill the background. Export JPG / PNG / WEBP / BMP / TIF.</p></article>
+        <article class="case-card"><span class="num">02</span><h3>Five crop strategies</h3><p>Tight minimum bounding box, center crop, manual box selection, and more. The preview overlays detection boxes, crop region, and safe area so a wrong crop is obvious at a glance.</p></article>
+        <article class="case-card"><span class="num">03</span><h3>AI smart cropping</h3><p>Optionally connect YOLO detection + SAM segmentation; put your own trained weights in the app directory and they're scanned and used for cropping automatically. It still runs without AI dependencies.</p></article>
+        <article class="case-card"><span class="num">04</span><h3>Enhancements &amp; watermarks</h3><p>Batch-adjust brightness, contrast, and saturation, add rounded corners and borders, and overlay text or image watermarks; all effects can be previewed together before output.</p></article>
+        <article class="case-card"><span class="num">05</span><h3>Efficient batch processing</h3><p>Recursive subfolders, multithreaded concurrency, name-conflict detection, and automatic renaming. Stop any time; the log scrolls live.</p></article>
+        <article class="case-card"><span class="num">06</span><h3>Handy details</h3><p>Saved presets, dark mode, Chinese / English / Vietnamese UI; F6 original comparison, F7 A/B compare, and Ctrl + wheel zoom make per-image review fast.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-section" aria-labelledby="start">
+    <div class="wrap">
+      <header class="sec-head">
+        <span class="sec-no">02</span>
+        <h2 id="start">Quick start</h2>
+        <span class="sec-rule" aria-hidden="true"></span>
+      </header>
+      <ol class="steps">
+        <li><b>Run directly from source</b><span>Install Python 3.9+, run <code>pip install -r requirements.txt</code> in the repository, then <code>python imgproc.py</code>; on Windows you can also double-click <code>run.bat</code>.</span></li>
+        <li><b>Optional: enable AI cropping</b><span>Base features only depend on Pillow / OpenCV / NumPy. For AI cropping, install optional dependencies such as <code>ultralytics</code> as described in the usage guide, and put <code>*.pt</code> / <code>*.pth</code> weights in the app directory. See the model training guide to train your own detector.</span></li>
+        <li><b>Package as an exe</b><span>The repository includes two PyInstaller configs: <code>Lite.spec</code> (lightweight, fewer dependencies) and <code>AI.spec</code> (full, including torch / ultralytics / SAM). Prebuilt packages are distributed via GitHub Releases.</span></li>
+      </ol>
+      <p class="case-note">The repository keeps source, documentation, and sample data; model weights and build artifacts are not committed. You can run from source right away, or check the Releases page for published archives.</p>
+    </div>
+  </section>
+
+  <section class="case-section" aria-labelledby="build">
+    <div class="wrap">
+      <header class="sec-head">
+        <span class="sec-no">03</span>
+        <h2 id="build">Engineering &amp; docs</h2>
+        <span class="sec-rule" aria-hidden="true"></span>
+      </header>
+      <div class="case-spec">
+        <div><b>Single file</b><span>Core logic lives in one Python file — copy and run, with no installer or database dependency.</span></div>
+        <div><b>Three-language UI</b><span>Chinese / English / Tiếng Việt interface strings are maintained alongside each version.</span></div>
+        <div><b>CI matrix</b><span>GitHub Actions checks syntax, runs unit tests, and smoke-tests utility scripts on Python 3.9 / 3.11 / 3.12.</span></div>
+        <div><b>Complete docs</b><span>Bilingual README, usage guide, model training guide, LabelMe → YOLO conversion, and dataset split scripts.</span></div>
+      </div>
+      <p class="case-note warn">License note: this project's code is MIT; optional dependency <code>ultralytics</code> is AGPL-3.0, and Segment Anything is Apache-2.0. You don't need those dependencies when using only the local image algorithms.</p>
+      <div class="case-links">
+        <a href="https://github.com/HCLLVHM/image-batch-processor" target="_blank" rel="noopener">GitHub repository ↗</a>
+        <a href="https://github.com/HCLLVHM/image-batch-processor/blob/main/README.en.md" target="_blank" rel="noopener">English README ↗</a>
+        <a href="https://github.com/HCLLVHM/image-batch-processor/blob/main/docs/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md" target="_blank" rel="noopener">Usage guide (中文) ↗</a>
+        <a href="https://github.com/HCLLVHM/image-batch-processor/blob/main/docs/%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83.md" target="_blank" rel="noopener">Training guide (中文) ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-last" aria-label="Get the project">
+    <div class="wrap contact">
+      <div>
+        <h2>Got a batch of images to process?</h2>
+        <p>Clone the source and run it directly; for packaged exes or to report an issue, visit the GitHub repository.</p>
+      </div>
+      <div class="contact-links">
+        <a class="btn btn-solid" href="https://github.com/HCLLVHM/image-batch-processor" target="_blank" rel="noopener">View repository</a>
+        <a class="btn" href="index.html#work">More work</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>© <span id="year">2026</span> HCLStudio</span>
+    <span class="sep">/</span>
+    <a href="https://github.com/HCLLVHM/image-batch-processor" target="_blank" rel="noopener">Project repository</a>
+    <span class="sep">/</span>
+    <a href="https://github.com/HCLLVHM/HCLLVHM.github.io" target="_blank" rel="noopener">Site source</a>
+  </div>
+</footer>
+
+<a class="totop" href="#top" aria-label="Back to top">↑</a>
+<script src="../script.js?v=20261215b"></script>
+</body>
+</html>
