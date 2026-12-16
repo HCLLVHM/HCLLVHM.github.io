@@ -72,7 +72,7 @@
         </div>
         <dl class="case-meta">
           <div><dt>Current version</dt><dd>V15 series</dd></div>
-          <div><dt>Runtime</dt><dd>Windows · Python 3.9+</dd></div>
+          <div><dt>Runtime</dt><dd>Windows · Python 3.10+</dd></div>
           <div><dt>License</dt><dd>MIT</dd></div>
         </dl>
       </div>
@@ -109,9 +109,9 @@
         <span class="sec-rule" aria-hidden="true"></span>
       </header>
       <ol class="steps">
-        <li><b>Run directly from source</b><span>Install Python 3.9+, run <code>pip install -r requirements.txt</code> in the repository, then <code>python imgproc.py</code>; on Windows you can also double-click <code>run.bat</code>.</span></li>
+        <li><b>Run directly from source</b><span>Install Python 3.10+, run <code>pip install -r requirements.txt</code> in the repository, then <code>python imgproc.py</code>; on Windows you can also double-click <code>run.bat</code>.</span></li>
         <li><b>Optional: enable AI cropping</b><span>Base features only depend on Pillow / OpenCV / NumPy. For AI cropping, install optional dependencies such as <code>ultralytics</code> as described in the usage guide, and put <code>*.pt</code> / <code>*.pth</code> weights in the app directory. See the model training guide to train your own detector.</span></li>
-        <li><b>Package as an exe</b><span>The repository includes two PyInstaller configs: <code>Lite.spec</code> (lightweight, fewer dependencies) and <code>AI.spec</code> (full, including torch / ultralytics / SAM). Prebuilt packages are distributed via GitHub Releases.</span></li>
+        <li><b>Package as an exe</b><span>The repository includes two PyInstaller configs: <code>Lite.spec</code> (lightweight, fewer dependencies) and <code>AI.spec</code> (full, including torch / ultralytics / SAM). No prebuilt release is available yet; maintainers can manually run the Build Lite Executable workflow in GitHub Actions to produce the Lite build artifact.</span></li>
       </ol>
       <p class="case-note">The repository keeps source, documentation, and sample data; model weights and build artifacts are not committed. You can run from source right away, or check the Releases page for published archives.</p>
     </div>
@@ -127,7 +127,7 @@
       <div class="case-spec">
         <div><b>Single file</b><span>Core logic lives in one Python file — copy and run, with no installer or database dependency.</span></div>
         <div><b>Three-language UI</b><span>Chinese / English / Tiếng Việt interface strings are maintained alongside each version.</span></div>
-        <div><b>CI matrix</b><span>GitHub Actions checks syntax, runs unit tests, and smoke-tests utility scripts on Python 3.9 / 3.11 / 3.12.</span></div>
+        <div><b>CI matrix</b><span>GitHub Actions checks syntax, runs unit tests, and smoke-tests utility scripts on Python 3.10 / 3.11 / 3.12.</span></div>
         <div><b>Complete docs</b><span>Bilingual README, usage guide, model training guide, LabelMe → YOLO conversion, and dataset split scripts.</span></div>
       </div>
       <p class="case-note warn">License note: this project's code is MIT; optional dependency <code>ultralytics</code> is AGPL-3.0, and Segment Anything is Apache-2.0. You don't need those dependencies when using only the local image algorithms.</p>
