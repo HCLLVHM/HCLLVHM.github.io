@@ -29,7 +29,7 @@
 <link rel="icon" href="../assets/avatar.png" />
 <link rel="apple-touch-icon" href="../assets/avatar.png" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Image Batch Processor","inLanguage":"en","operatingSystem":"Windows","softwareVersion":"V15","applicationCategory":"MultimediaApplication","license":"https://opensource.org/licenses/MIT","url":"https://www.labdrop.top/en/image-batch-processor.html","codeRepository":"https://github.com/HCLLVHM/image-batch-processor","author":{"@type":"Organization","name":"HCLStudio"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Image Batch Processor","inLanguage":"en","operatingSystem":"Windows","softwareVersion":"1.0.0 (V15)","applicationCategory":"MultimediaApplication","license":"https://opensource.org/licenses/MIT","url":"https://www.labdrop.top/en/image-batch-processor.html","codeRepository":"https://github.com/HCLLVHM/image-batch-processor","author":{"@type":"Organization","name":"HCLStudio"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 </script>
 <link rel="stylesheet" href="../style.css?v=20261215b" />
 </head>
@@ -67,11 +67,11 @@
         <p class="case-lead">Process hundreds or thousands of images at once: batch resize, smart crop, enhancements, watermarks, and format conversion. A pure Python + Tkinter single-file app with local algorithms ready out of the box; add YOLO + SAM for smarter AI cropping.</p>
         <div class="case-actions">
           <a class="btn btn-solid" href="https://github.com/HCLLVHM/image-batch-processor" target="_blank" rel="noopener">View source</a>
-          <a class="btn" href="https://github.com/HCLLVHM/image-batch-processor/releases" target="_blank" rel="noopener">Releases</a>
+          <a class="btn" href="https://github.com/HCLLVHM/image-batch-processor/releases/tag/v1.0.0" target="_blank" rel="noopener">Download Lite v1.0.0</a>
           <a class="btn" href="https://github.com/HCLLVHM/image-batch-processor/blob/main/docs/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md" target="_blank" rel="noopener">Usage guide (ZH)</a>
         </div>
         <dl class="case-meta">
-          <div><dt>Current version</dt><dd>V15 series</dd></div>
+          <div><dt>Current version</dt><dd>v1.0.0 · V15 series</dd></div>
           <div><dt>Runtime</dt><dd>Windows · Python 3.10+</dd></div>
           <div><dt>License</dt><dd>MIT</dd></div>
         </dl>
@@ -111,9 +111,9 @@
       <ol class="steps">
         <li><b>Run directly from source</b><span>Install Python 3.10+, run <code>pip install -r requirements.txt</code> in the repository, then <code>python imgproc.py</code>; on Windows you can also double-click <code>run.bat</code>.</span></li>
         <li><b>Optional: enable AI cropping</b><span>Base features only depend on Pillow / OpenCV / NumPy. For AI cropping, install optional dependencies such as <code>ultralytics</code> as described in the usage guide, and put <code>*.pt</code> / <code>*.pth</code> weights in the app directory. See the model training guide to train your own detector.</span></li>
-        <li><b>Package as an exe</b><span>The repository includes two PyInstaller configs: <code>Lite.spec</code> (lightweight, fewer dependencies) and <code>AI.spec</code> (full, including torch / ultralytics / SAM). No prebuilt release is available yet; maintainers can manually run the Build Lite Executable workflow in GitHub Actions to produce the Lite build artifact.</span></li>
+        <li><b>Package as an exe</b><span>The repository includes two PyInstaller configs: <code>Lite.spec</code> (lightweight, fewer dependencies) and <code>AI.spec</code> (full, including torch / ultralytics / SAM). The Windows Lite build is available on <a href="https://github.com/HCLLVHM/image-batch-processor/releases/tag/v1.0.0">Release v1.0.0</a> — unzip and run <code>ImgProc_Lite.exe</code>; maintainers can push a tag or run the Build Lite Executable workflow to rebuild.</span></li>
       </ol>
-      <p class="case-note">The repository keeps source, documentation, and sample data; model weights and build artifacts are not committed. You can run from source right away, or check the Releases page for published archives.</p>
+      <p class="case-note">The repository keeps source, documentation, and sample data; model weights and build artifacts are not committed. Most users can download the Windows Lite build v1.0.0 (with SHA256SUMS.txt), run from source, or browse older versions on the Releases page.</p>
     </div>
   </section>
 
