@@ -82,10 +82,10 @@ curl -I https://www.labdrop.top/
 | `index.html` 的 `<link rel="canonical">` | `https://www.labdrop.top/` |
 | `index.html` 的 `og:url` | `https://www.labdrop.top/` |
 | `index.html` 的 `og:image` / `twitter:image` | `https://www.labdrop.top/assets/og.png` |
-| `index.html` 的 JSON-LD `Person.url` / `image` | 同上域名 |
+| `index.html` 的 JSON-LD `WebSite.url` | 同上域名 |
 | `robots.txt` 的 `Sitemap:` | `https://www.labdrop.top/sitemap.xml` |
 | `sitemap.xml` 的 `<loc>` | `https://www.labdrop.top/` |
-| 个人主页 README（HCLLVHM/HCLLVHM）里的 Website 徽章 | 指向新域名 |
+| 项目主页 README（HCLLVHM/HCLLVHM）里的 Website 徽章 | 指向新域名 |
 
 改完提交推送即可，Pages 会自动重建。**注意浏览器缓存**：`style.css` / `script.js` 在 `index.html` 里带了 `?v=...` 版本号，
 改样式时要把版本号一起改，否则访客看到的还是旧样式。
@@ -156,4 +156,4 @@ git add CNAME && git commit -m 'chore: claim custom domain' && git push origin m
 
 结论：**分支发布模式下，`CNAME` 文件本身就能完成域名绑定**，Settings 里的 Custom domain 输入框只是同一件事的图形入口。想改回默认域名，删掉这个文件再推一次即可。
 
-域名绑定后已把 `index.html` 的 canonical / og:url / og:image / twitter:image / JSON-LD、`robots.txt`、`sitemap.xml`、个人主页 README 徽章全部切到 `https://www.labdrop.top/`，默认域名 `hcllvhm.github.io` 仍可访问。
+域名绑定后已把 `index.html` 的 canonical / og:url / og:image / twitter:image / JSON-LD、`robots.txt`、`sitemap.xml`、项目主页 README 徽章全部切到 `https://www.labdrop.top/`，默认域名 `hcllvhm.github.io` 仍可访问。

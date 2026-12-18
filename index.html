@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>HCLStudio — Python 工具 / 实验室自动化 / 桌面应用</title>
-<meta name="description" content="HCLStudio 的作品集：图片批处理器、LanShare 局域网文件共享、LabLink 局域网传输、LabCenter 实验室管理平台、实验室报告生成器，以及 Unity 游戏修改器合集。" />
+<title>HCLStudio — 本地工具、局域网服务与技术笔记</title>
+<meta name="description" content="HCLStudio 的项目与技术笔记：图片批处理器、LanShare 局域网文件共享、LabLink 局域网文件传输、拆机报告生成器，包含功能说明、架构取舍、发布记录与讨论入口。" />
 <meta name="author" content="HCLStudio" />
 <meta name="theme-color" content="#060a12" />
 <meta name="robots" content="index,follow,max-image-preview:large" />
@@ -15,21 +15,21 @@
 <meta property="og:site_name" content="HCLStudio" />
 <meta property="og:locale" content="zh_CN" />
 <meta property="og:url" content="https://www.labdrop.top/" />
-<meta property="og:title" content="HCLStudio — 把重复的事交给脚本" />
-<meta property="og:description" content="Python 工具 / 实验室自动化 / 桌面应用" />
+<meta property="og:title" content="HCLStudio — 本地工具、局域网服务与技术笔记" />
+<meta property="og:description" content="Python 桌面工具 / 局域网服务 / 图像处理 / 文档自动化" />
 <meta property="og:type" content="website" />
 <meta property="og:image" content="https://www.labdrop.top/assets/og.png" />
 <meta property="og:image:width" content="1280" />
 <meta property="og:image:height" content="640" />
-<meta property="og:image:alt" content="HCLStudio 个人主页横幅" />
+<meta property="og:image:alt" content="HCLStudio 项目横幅" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="HCLStudio — 把重复的事交给脚本" />
-<meta name="twitter:description" content="Python 工具 / 实验室自动化 / 桌面应用" />
+<meta name="twitter:title" content="HCLStudio — 本地工具、局域网服务与技术笔记" />
+<meta name="twitter:description" content="Python 桌面工具 / 局域网服务 / 图像处理 / 文档自动化" />
 <meta name="twitter:image" content="https://www.labdrop.top/assets/og.png" />
 <link rel="icon" href="assets/avatar.png" />
 <link rel="apple-touch-icon" href="assets/avatar.png" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"HCLStudio","url":"https://www.labdrop.top/","image":"https://www.labdrop.top/assets/avatar.png","email":"125500205@qq.com","jobTitle":"Independent developer","knowsAbout":["Python","Tkinter","SQLite","OWASP","Unity","BepInEx","OpenCV","YOLO","Segment Anything"],"sameAs":["https://github.com/HCLLVHM","https://github.com/HCLLVHM/image-batch-processor","https://github.com/HCLLVHM/lanshare","https://github.com/HCLLVHM/teardown-report-generator","https://github.com/HCLLVHM/HCLLVHM.github.io"]}
+{"@context":"https://schema.org","@type":"WebSite","name":"HCLStudio","url":"https://www.labdrop.top/","description":"Python 桌面工具、局域网服务、批量图像处理与文档自动化的项目和技术笔记","inLanguage":["zh-CN","en"],"publisher":{"@type":"Organization","name":"HCLStudio"},"sameAs":["https://github.com/HCLLVHM","https://github.com/HCLLVHM/image-batch-processor","https://github.com/HCLLVHM/lanshare","https://github.com/HCLLVHM/teardown-report-generator","https://github.com/HCLLVHM/HCLLVHM.github.io"]}
 </script>
 <link rel="stylesheet" href="style.css?v=20261215b" />
 </head>
@@ -44,11 +44,12 @@
       <span class="brand-text">HCLStudio</span>
     </a>
     <nav class="nav" aria-label="页面导航">
-      <a href="#about">关于</a>
-      <a href="#work">作品</a>
+      <a href="#about">概览</a>
+      <a href="#work">项目</a>
+      <a href="#notes">技术笔记</a>
       <a href="#stack">技术栈</a>
-      <a href="#log">动态</a>
-      <a href="#contact">联系</a>
+      <a href="#log">更新</a>
+      <a href="#contact">讨论</a>
     </nav>
     <a class="gh" href="https://github.com/HCLLVHM" target="_blank" rel="noopener">
       <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
@@ -64,42 +65,42 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>PORTFOLIO / 2026</p>
-        <h1 class="display">把重复的事<br /><span class="grad">交给脚本。</span></h1>
-        <p class="hero-lead">我是 HCLStudio。写 Python 桌面工具、给实验室搭局域网系统，偶尔也把 Unity 单机游戏改成自己想要的样子。</p>
+        <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>PROJECTS / ENGINEERING NOTES</p>
+        <h1 class="display">把重复工作<br /><span class="grad">做成可靠工具。</span></h1>
+        <p class="hero-lead">这里整理 HCLStudio 的公开项目与工程笔记：Python 桌面工具、局域网文件服务、批量图像处理和文档自动化。每个项目都给出可核对的功能、版本记录与技术讨论入口。</p>
         <div class="hero-cta">
-          <a class="btn btn-solid" href="#work">看作品 <span aria-hidden="true">↓</span></a>
-          <a class="btn" href="https://github.com/HCLLVHM" target="_blank" rel="noopener">GitHub 主页</a>
+          <a class="btn btn-solid" href="#work">浏览项目 <span aria-hidden="true">↓</span></a>
+          <a class="btn" href="#notes">技术笔记</a>
         </div>
         <dl class="hero-meta">
-          <div><dt>主力</dt><dd>Python · Windows</dd></div>
-          <div><dt>偏好</dt><dd>单文件 · 离线 · 少依赖</dd></div>
-          <div><dt>状态</dt><dd>可接受交流</dd></div>
+          <div><dt>语言</dt><dd>Python · Windows</dd></div>
+          <div><dt>方式</dt><dd>单文件 · 离线优先</dd></div>
+          <div><dt>交流</dt><dd>GitHub Discussions</dd></div>
         </dl>
       </div>
 
       <aside class="profile-card" aria-label="概览">
         <div class="ring">
-          <img src="assets/avatar.png" alt="HCLStudio 的头像" width="148" height="148" />
+          <img src="assets/avatar.png" alt="HCLStudio 标志" width="148" height="148" />
         </div>
         <h2>HCLStudio</h2>
         <p class="handle">github.com/HCLLVHM</p>
         <ul class="profile-stats">
-          <li><b>5</b><span>个项目</span></li>
-          <li><b>20</b><span>款游戏修改</span></li>
+          <li><b>4</b><span>个公开项目</span></li>
+          <li><b>475</b><span>项单元测试</span></li>
           <li><b>3</b><span>种界面语言</span></li>
         </ul>
         <div class="now">
           <span class="dot" aria-hidden="true"></span>
-          正在做：LabCenter 与 LanShare 迭代
+          当前版本：图片批处理器 V15.28 · LabLink 2.0.0
         </div>
       </aside>
     </div>
 
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
-        <span>Python</span><span>Tkinter</span><span>SQLite WAL</span><span>BepInEx</span><span>Harmony</span><span>IL2CPP</span><span>OpenCV</span><span>YOLO</span><span>Segment Anything</span><span>Cloudflare Tunnel</span><span>PowerShell</span><span>PyInstaller</span><span>Nuitka</span>
-        <span>Python</span><span>Tkinter</span><span>SQLite WAL</span><span>BepInEx</span><span>Harmony</span><span>IL2CPP</span><span>OpenCV</span><span>YOLO</span><span>Segment Anything</span><span>Cloudflare Tunnel</span><span>PowerShell</span><span>PyInstaller</span><span>Nuitka</span>
+        <span>Python</span><span>Tkinter</span><span>SQLite WAL</span><span>WebDAV</span><span>OpenCV</span><span>YOLO</span><span>Segment Anything</span><span>Cloudflare R2</span><span>WebView</span><span>PyInstaller</span><span>Nuitka</span><span>mDNS</span>
+        <span>Python</span><span>Tkinter</span><span>SQLite WAL</span><span>WebDAV</span><span>OpenCV</span><span>YOLO</span><span>Segment Anything</span><span>Cloudflare R2</span><span>WebView</span><span>PyInstaller</span><span>Nuitka</span><span>mDNS</span>
       </div>
     </div>
   </section>
@@ -108,21 +109,21 @@
     <div class="wrap">
       <header class="sec-head">
         <span class="sec-no">01</span>
-        <h2>关于我</h2>
+        <h2>项目概览</h2>
         <span class="sec-rule" aria-hidden="true"></span>
       </header>
       <div class="about">
         <div class="prose">
-          <p class="lead">独立开发者，白天在实验室里跑样品，晚上写工具把它们自动化掉。</p>
-          <p>我做的事大致分三类：<b>把重复劳动变成双击一下</b>的桌面工具；<b>让实验室里几个人同时在线的系统</b>，比如收样、测试记录、报告发布；以及给单机游戏做<b>能自我解释的修改器</b>。</p>
-          <p>技术上有个执念——<b>能单文件就不拆包，能离线就不联网，依赖越少越好</b>。所以我的项目大多是 Python 标准库直接起 HTTP 服务、SQLite 存数据、Tkinter 或原生 HTML 做界面，拷过去就能跑。</p>
+          <p class="lead">这里公开的是四类本地工具：批量图像处理、局域网文件共享、设备间文件传输，以及从照片与表格生成 PPTX 的文档自动化。</p>
+          <p>项目主要面向 Windows，默认优先离线可用：用 <b>Python 标准库启动本地 HTTP 服务</b>，<b>SQLite（WAL 模式）</b>保存元数据，界面使用 Tkinter 或原生 HTML / JS，再按分发场景选择 PyInstaller 或 Nuitka 打包。</p>
+          <p>每个项目页尽量提供可核对的信息：<b>功能边界、版本记录、测试与校验结果、下载与更新清单</b>，以及可以继续展开的工程问题。</p>
         </div>
         <ul class="facts">
-          <li><span>坐标</span><b>中国 · 实验室环境</b></li>
-          <li><span>语言</span><b>Python / C# / PowerShell</b></li>
-          <li><span>界面</span><b>Tkinter · 原生 HTML</b></li>
-          <li><span>在做</span><b>实验室管理平台迭代</b></li>
-          <li><span>许可</span><b>多数项目 MIT</b></li>
+          <li><span>领域</span><b>桌面工具 · 局域网 · 图像 · 文档</b></li>
+          <li><span>语言</span><b>Python / JavaScript / HTML / CSS</b></li>
+          <li><span>存储</span><b>SQLite WAL</b></li>
+          <li><span>分发</span><b>PyInstaller · Nuitka</b></li>
+          <li><span>许可</span><b>公开仓库 MIT</b></li>
         </ul>
       </div>
     </div>
@@ -132,7 +133,7 @@
     <div class="wrap">
       <header class="sec-head">
         <span class="sec-no">02</span>
-        <h2>作品</h2>
+        <h2>开源项目</h2>
         <span class="sec-rule" aria-hidden="true"></span>
       </header>
 
@@ -194,29 +195,6 @@
           </div>
         </article>
 
-        <article class="card">
-          <div class="card-top"><h3>LabLink</h3><span class="badge">局域网</span></div>
-          <p>文件互传的中枢 + 客户端双角色（当前 v1.5.2）：UDP 组播自动发现、配对审批、回收站、文件锁、SHA-256 去重、多账户与角色权限，能挂 Cloudflare 隧道给外网访问。</p>
-          <ul class="chips"><li>Python</li><li>SQLite</li><li>SSE</li><li>组播</li><li>三语</li></ul>
-        </article>
-
-        <article class="card">
-          <div class="card-top"><h3>LabCenter</h3><span class="badge">平台</span></div>
-          <p>实验室管理平台（1.6.49 系列）：申请接单、测试记录、甘特排期、耗材、培训、只读大屏、标签模板设计器。标准库 HTTP + SQLite WAL，多账户角色，管理员 TOTP 二次验证，支持版本升级与回滚。</p>
-          <ul class="chips"><li>Python</li><li>SQLite WAL</li><li>原生 HTML</li><li>TOTP</li></ul>
-        </article>
-
-        <article class="card">
-          <div class="card-top"><h3>实验室报告生成器</h3><span class="badge">工具</span></div>
-          <p>把测试数据按模板批量排成 Word 报告（当前 V1.0.1）；与 LabLink 联动可一键发布到报告中心，别人扫码就能取。每个版本单独目录并存，旧版随时能回退。</p>
-          <ul class="chips"><li>Python</li><li>python-docx</li><li>Tkinter</li></ul>
-        </article>
-
-        <article class="card card-muted">
-          <div class="card-top"><h3>Unity 修改器合集</h3><span class="badge badge-dim">已转私有</span></div>
-          <p>基于 BepInEx 的单机游戏修改器，覆盖 20 款游戏，进游戏按 F9 呼出菜单。早期作品，代码按游戏目录分仓，现不再公开。</p>
-          <ul class="chips"><li>C#</li><li>BepInEx</li><li>Harmony</li><li>IL2CPP</li></ul>
-        </article>
       </div>
     </div>
   </section>
@@ -226,16 +204,17 @@
       <div class="metrics">
         <div class="metric"><b>10,428</b><span>图片批处理器主程序行数，仍然是单文件</span></div>
         <div class="metric"><b>475</b><span>该项目的单元测试，每次改动前全跑一遍</span></div>
-        <div class="metric"><b>1.5.2</b><span>LabLink 当前版本，中枢 + 客户端双角色</span></div>
-        <div class="metric"><b>1.6.49</b><span>LabCenter 当前版本系列，SQLite WAL + 标准库 HTTP</span></div>
+        <div class="metric"><b>2.0.0</b><span>LabLink 当前版本，hub / client 双角色</span></div>
+        <div class="metric"><b>4</b><span>个公开项目，统一提供版本清单与下载校验</span></div>
       </div>
       <div class="now">
-        <p class="kicker">现在正在做</p>
+        <p class="kicker">当前版本与维护方向</p>
         <ul>
-          <li><b>LabCenter</b><span>1.6.49.x 迭代：标签模板设计器、升级与回滚、磁盘保留策略、性能页。</span></li>
-          <li><b>LanShare</b><span>4.33.x：局域网文件共享，网页端 + WebDAV + 分片续传 + 分享链接 + 回收站，Windows 单文件版已发布。</span></li>
-          <li><b>LabLink</b><span>1.5.x：多账户与角色边界、文件锁、云隧道入口，源码运行 + 独立安装包。</span></li>
-          <li><b>这个站点</b><span>纯静态 HTML / CSS，托管在 GitHub Pages 并绑定 www.labdrop.top，源码公开可抄。</span></li>
+          <li><b>图片批处理器</b><span>V15.28：批量改尺寸、五种裁切策略、增强 / 水印 / 转格式，可选 YOLO + SAM 智能裁切；附 Lite / AI / Nuitka 打包配置。</span></li>
+          <li><b>LabLink</b><span>2.0.0：hub / client 双角色、配对审批、Web 管理台与多语言界面，提供 Windows 便携包。</span></li>
+          <li><b>LanShare</b><span>4.33.0：网页端、WebDAV、分片续传、分享链接、回收站、HTTPS 与 mDNS 发现。</span></li>
+          <li><b>拆机报告生成器</b><span>1.3.0：照片文件夹 + Excel 生成 PPTX，按 SN 分组、模板套用、离线运行与 CLI。</span></li>
+          <li><b>发布通道</b><span>assets.labdrop.top 提供项目最新版清单（latest.json）、历史版本与 SHA-256 校验信息。</span></li>
         </ul>
       </div>
     </div>
@@ -251,37 +230,69 @@
       <div class="stack">
         <div class="stack-col">
           <h3>语言与运行时</h3>
-          <ul><li>Python 3</li><li>C#</li><li>PowerShell</li><li>Bash</li><li>JavaScript</li></ul>
+          <ul><li>Python 3</li><li>JavaScript</li><li>HTML / CSS</li><li>SQL</li></ul>
         </div>
         <div class="stack-col">
           <h3>界面与图形</h3>
-          <ul><li>Tkinter</li><li>Pillow</li><li>OpenCV</li><li>HTML / CSS</li></ul>
+          <ul><li>Tkinter</li><li>Pillow</li><li>OpenCV</li><li>YOLO / SAM</li></ul>
         </div>
         <div class="stack-col">
           <h3>数据与网络</h3>
-          <ul><li>SQLite WAL</li><li>HTTP / SSE</li><li>UDP 组播</li><li>Cloudflare Tunnel</li><li>TOTP</li></ul>
+          <ul><li>SQLite WAL</li><li>HTTP / SSE</li><li>WebDAV</li><li>UDP 组播</li><li>mDNS</li></ul>
         </div>
         <div class="stack-col">
-          <h3>构建与逆向</h3>
-          <ul><li>PyInstaller</li><li>Nuitka</li><li>BepInEx</li><li>Harmony</li><li>IL2CPP</li></ul>
+          <h3>构建与分发</h3>
+          <ul><li>PyInstaller</li><li>Nuitka</li><li>GitHub Actions</li><li>Cloudflare R2</li></ul>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section" aria-label="做法">
+  <section id="notes" class="section">
     <div class="wrap">
       <header class="sec-head">
         <span class="sec-no">04</span>
-        <h2>做法</h2>
+        <h2>技术笔记</h2>
         <span class="sec-rule" aria-hidden="true"></span>
       </header>
-      <ol class="principles">
-        <li><b>单文件优先</b><span>能一个 .py 跑起来就不拆包，别人双击就能用；拆包必须换来看得见的好处。</span></li>
-        <li><b>离线优先</b><span>依赖越少越好，断网也能跑。联网的只做可选增强，不给基础功能上锁。</span></li>
-        <li><b>先有测试再动刀</b><span>图片批处理器 475 项单测、LabCenter 每版跑回归，改完先看绿的再上线。</span></li>
-        <li><b>版本目录并存</b><span>每次升级单开目录（V0.9.7、V1.0.0…），旧版留着能回滚，绝不覆盖。</span></li>
-      </ol>
+      <div class="grid">
+        <article class="card">
+          <div class="card-top"><h3>单进程局域网服务</h3><span class="badge">HTTP · SQLite</span></div>
+          <p>LanShare 与 LabLink 都把服务收进一个可双击运行的进程：HTTP / SSE 负责界面与事件推送，SQLite 保存元数据，mDNS 或 UDP 组播完成局域网发现。值得讨论的是写锁粒度、并发上传与大文件下载之间的边界。</p>
+          <ul class="chips"><li>HTTP / SSE</li><li>SQLite WAL</li><li>mDNS</li><li>UDP 组播</li></ul>
+          <div class="feature-links">
+            <a class="link-arrow" href="https://github.com/HCLLVHM/lanshare/discussions" target="_blank" rel="noopener">参与讨论</a>
+            <a class="link-arrow" href="lanshare.html">项目详情</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-top"><h3>分片续传与本地文件模型</h3><span class="badge">WebDAV</span></div>
+          <p>把上传拆成分片并记录进度，让浏览器与 WebDAV 共享同一棵文件树；再叠加临时分享链接、回收站、文件锁与审计日志。讨论点在于断点恢复的幂等性、临时链接的权限边界，以及删除与回收站的一致性。</p>
+          <ul class="chips"><li>WebDAV</li><li>Resumable Upload</li><li>回收站</li><li>审计</li></ul>
+          <div class="feature-links">
+            <a class="link-arrow" href="lanshare-guide.html">使用说明</a>
+            <a class="link-arrow" href="https://github.com/HCLLVHM/lanshare/discussions" target="_blank" rel="noopener">参与讨论</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-top"><h3>批量图像处理流水线</h3><span class="badge">YOLO + SAM</span></div>
+          <p>图片批处理器把尺寸、裁切、增强、水印和格式转换串成一条可复用流水线：本地规则优先，AI 裁切按需启用。可以继续讨论五种裁切策略的取舍、YOLO + Segment Anything 的调用链路、批量任务并发与三语界面下的状态管理。</p>
+          <ul class="chips"><li>Pillow</li><li>OpenCV</li><li>YOLO</li><li>Segment Anything</li></ul>
+          <div class="feature-links">
+            <a class="link-arrow" href="https://github.com/HCLLVHM/image-batch-processor/discussions" target="_blank" rel="noopener">参与讨论</a>
+            <a class="link-arrow" href="image-batch-processor.html">项目详情</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-top"><h3>PPTX 自动排版流水线</h3><span class="badge">python-pptx</span></div>
+          <p>拆机报告生成器按 SN 对照片与 Excel 记录分组，再映射到 PPTX 模板的占位符，支持 CLI 与桌面界面离线运行。可讨论模板稳定性、图片裁切与缩放、批量导出的失败恢复，以及报告结构的可扩展性。</p>
+          <ul class="chips"><li>python-pptx</li><li>Excel</li><li>CLI</li><li>Offline</li></ul>
+          <div class="feature-links">
+            <a class="link-arrow" href="https://github.com/HCLLVHM/teardown-report-generator/discussions" target="_blank" rel="noopener">参与讨论</a>
+            <a class="link-arrow" href="https://www.labdrop.top/teardown-report-generator/" target="_blank" rel="noopener">项目主页</a>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -294,24 +305,24 @@
       </header>
       <ol class="timeline">
         <li>
-          <time>2026</time>
-          <div><h3>LanShare 4.33.0 发布</h3><p>局域网文件共享工具完成 Windows 单文件打包并开出首个 Release；网页端、WebDAV、分片续传和回收站都装进一个程序。</p></div>
+          <time>2026-12</time>
+          <div><h3>LabLink 2.0.0 发布</h3><p>WebView 界面迁移版：hub / client 双角色、配对审批、Web 管理台与多语言界面，提供 Windows 便携包，并同步更新 R2 发布清单。</p></div>
+        </li>
+        <li>
+          <time>2026-12</time>
+          <div><h3>图片批处理器 V15.28 上线</h3><p>最新版通过 assets.labdrop.top 提供直接下载与 latest.json；同时保留 v1.0.0 开源发布、SHA-256 校验文件与自动构建工作流。</p></div>
+        </li>
+        <li>
+          <time>2026-12</time>
+          <div><h3>拆机报告生成器 v1.3.0 开源</h3><p>照片文件夹与 Excel 记录一键生成 PPTX，按 SN 分组、套用模板，提供单文件 exe、CLI 与项目主页。</p></div>
+        </li>
+        <li>
+          <time>2026-12</time>
+          <div><h3>LanShare 4.33.0 发布</h3><p>Windows 单文件版上线首个 GitHub Release，网页端、WebDAV、分片续传、分享链接与回收站装进一个程序。</p></div>
         </li>
         <li>
           <time>2026</time>
-          <div><h3>个人站与开源仓库上线</h3><p>用 GitHub Pages 搭了这个站点并绑定自定义域名；把图片批处理器开源，补上中英双语文档、CI、单元测试与截图。</p></div>
-        </li>
-        <li>
-          <time>2025</time>
-          <div><h3>实验室系统成体系</h3><p>LabLink 从 0.9 长到 1.5（中枢 / 客户端、多账户、文件锁、云隧道），LabCenter 从申请接单长到甘特、耗材、只读大屏与 TOTP 二次验证。</p></div>
-        </li>
-        <li>
-          <time>2024</time>
-          <div><h3>图片批处理器反复迭代</h3><p>从「批量改尺寸」一路加到手动画框、AI 裁切、多模型切换，界面做了中英越三语。</p></div>
-        </li>
-        <li>
-          <time>2023</time>
-          <div><h3>开始用 GitHub</h3><p>注册账号，把 Unity 修改器搬上来；后来这些仓库转成了私有备份。</p></div>
+          <div><h3>项目文档站上线</h3><p>中英文首页、项目详情页、使用指南与发布状态页上线；下载入口统一到 R2 发布站，便于校验版本与文件。</p></div>
         </li>
       </ol>
     </div>
@@ -320,12 +331,13 @@
   <section id="contact" class="section section-last">
     <div class="wrap contact">
       <div>
-        <h2>想聊工具、或者要个能跑的东西？</h2>
-        <p>GitHub 上开 issue 最快，邮件也行。说明场景和期望效果，我一般会回。</p>
+        <h2>在 GitHub 上继续讨论</h2>
+        <p>使用场景、实现细节和改进建议欢迎放到对应仓库的 Discussions；可复现的缺陷可以直接开 Issue。下载与版本清单统一维护在 assets.labdrop.top。</p>
       </div>
       <div class="contact-links">
         <a class="btn btn-solid" href="https://github.com/HCLLVHM" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn" href="mailto:125500205@qq.com">125500205@qq.com</a>
+        <a class="btn" href="https://github.com/HCLLVHM/lanshare/discussions" target="_blank" rel="noopener">Discussions</a>
+        <a class="btn" href="https://assets.labdrop.top/" target="_blank" rel="noopener">发布站</a>
       </div>
     </div>
   </section>

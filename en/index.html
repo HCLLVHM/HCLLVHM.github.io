@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>HCLStudio — Python tools / lab automation / desktop apps</title>
-<meta name="description" content="HCLStudio portfolio: Image Batch Processor, LanShare LAN file sharing, LabLink local transfer, LabCenter lab management, Lab Report Generator, and a collection of Unity game trainers." />
+<title>HCLStudio — Local tools, LAN services, and engineering notes</title>
+<meta name="description" content="HCLStudio projects and engineering notes: Image Batch Processor, LanShare LAN file sharing, LabLink local file transfer, and Teardown Report Generator — with feature overviews, architecture trade-offs, release history, and discussion links." />
 <meta name="author" content="HCLStudio" />
 <meta name="theme-color" content="#060a12" />
 <meta name="robots" content="index,follow,max-image-preview:large" />
@@ -15,21 +15,21 @@
 <meta property="og:site_name" content="HCLStudio" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:url" content="https://www.labdrop.top/en/" />
-<meta property="og:title" content="HCLStudio — Turn repetitive work into a script" />
-<meta property="og:description" content="Python tools / lab automation / desktop apps" />
+<meta property="og:title" content="HCLStudio — Local tools, LAN services, and engineering notes" />
+<meta property="og:description" content="Python desktop tools / LAN services / image processing / document automation" />
 <meta property="og:type" content="website" />
 <meta property="og:image" content="https://www.labdrop.top/assets/og.png" />
 <meta property="og:image:width" content="1280" />
 <meta property="og:image:height" content="640" />
 <meta property="og:image:alt" content="HCLStudio portfolio banner" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="HCLStudio — Turn repetitive work into a script" />
-<meta name="twitter:description" content="Python tools / lab automation / desktop apps" />
+<meta name="twitter:title" content="HCLStudio — Local tools, LAN services, and engineering notes" />
+<meta name="twitter:description" content="Python desktop tools / LAN services / image processing / document automation" />
 <meta name="twitter:image" content="https://www.labdrop.top/assets/og.png" />
 <link rel="icon" href="../assets/avatar.png" />
 <link rel="apple-touch-icon" href="../assets/avatar.png" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"HCLStudio","url":"https://www.labdrop.top/en/","image":"https://www.labdrop.top/assets/avatar.png","email":"125500205@qq.com","jobTitle":"Independent developer","knowsAbout":["Python","Tkinter","SQLite","OWASP","Unity","BepInEx","OpenCV","YOLO","Segment Anything"],"sameAs":["https://github.com/HCLLVHM","https://github.com/HCLLVHM/image-batch-processor","https://github.com/HCLLVHM/lanshare","https://github.com/HCLLVHM/teardown-report-generator","https://github.com/HCLLVHM/HCLLVHM.github.io"]}
+{"@context":"https://schema.org","@type":"WebSite","name":"HCLStudio","url":"https://www.labdrop.top/en/","description":"Projects and engineering notes on Python desktop tools, LAN services, batch image processing, and document automation","inLanguage":["en","zh-CN"],"publisher":{"@type":"Organization","name":"HCLStudio"},"sameAs":["https://github.com/HCLLVHM","https://github.com/HCLLVHM/image-batch-processor","https://github.com/HCLLVHM/lanshare","https://github.com/HCLLVHM/teardown-report-generator","https://github.com/HCLLVHM/HCLLVHM.github.io"]}
 </script>
 <link rel="stylesheet" href="../style.css?v=20261215b" />
 </head>
@@ -44,11 +44,12 @@
       <span class="brand-text">HCLStudio</span>
     </a>
     <nav class="nav" aria-label="Page navigation">
-      <a href="#about">About</a>
-      <a href="#work">Work</a>
+      <a href="#about">Overview</a>
+      <a href="#work">Projects</a>
+      <a href="#notes">Notes</a>
       <a href="#stack">Stack</a>
-      <a href="#log">Log</a>
-      <a href="#contact">Contact</a>
+      <a href="#log">Releases</a>
+      <a href="#contact">Discuss</a>
     </nav>
     <a class="gh" href="https://github.com/HCLLVHM" target="_blank" rel="noopener">
       <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
@@ -64,44 +65,43 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>PORTFOLIO / 2026</p>
-        <h1 class="display">Turn repetitive work<br /><span class="grad">into a script.</span></h1>
-        <p class="hero-lead">I'm HCLStudio. I build Python desktop tools, local network systems for the lab, and occasionally mod single-player Unity games into whatever I want them to be.</p>
+        <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>PROJECTS / ENGINEERING NOTES</p>
+        <h1 class="display">Turn repetitive work<br /><span class="grad">into dependable tools.</span></h1>
+        <p class="hero-lead">Public projects and engineering notes from HCLStudio: Python desktop tools, LAN file services, batch image processing, and document automation. Each project includes verifiable features, release history, and a place to discuss the implementation.</p>
         <div class="hero-cta">
-          <a class="btn btn-solid" href="#work">See work <span aria-hidden="true">↓</span></a>
-          <a class="btn" href="https://github.com/HCLLVHM" target="_blank" rel="noopener">GitHub profile</a>
+          <a class="btn btn-solid" href="#work">Browse projects <span aria-hidden="true">↓</span></a>
+          <a class="btn" href="#notes">Engineering notes</a>
         </div>
         <dl class="hero-meta">
-          <div><dt>Primary</dt><dd>Python · Windows</dd></div>
-          <div><dt>Preference</dt><dd>Single-file · offline · fewer deps</dd></div>
-          <div><dt>Status</dt><dd>Open to conversations</dd></div>
+          <div><dt>Stack</dt><dd>Python · Windows</dd></div>
+          <div><dt>Approach</dt><dd>Single-file · offline-first</dd></div>
+          <div><dt>Discuss</dt><dd>GitHub Discussions</dd></div>
         </dl>
       </div>
 
       <aside class="profile-card" aria-label="Overview">
         <div class="ring">
-          <img src="../assets/avatar.png" alt="HCLStudio avatar" width="148" height="148" />
+          <img src="../assets/avatar.png" alt="HCLStudio logo" width="148" height="148" />
         </div>
         <h2>HCLStudio</h2>
         <p class="handle">github.com/HCLLVHM</p>
         <ul class="profile-stats">
-          <li><b>5</b><span>projects</span></li>
-          <li><b>20</b><span>game trainers</span></li>
+          <li><b>4</b><span>public projects</span></li>
+          <li><b>475</b><span>unit tests</span></li>
           <li><b>3</b><span>UI languages</span></li>
         </ul>
         <div class="now">
           <span class="dot" aria-hidden="true"></span>
-          Now: LabCenter and LanShare iterations
+          Current: Image Batch Processor V15.28 · LabLink 2.0.0
         </div>
       </aside>
     </div>
 
     <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>Python</span><span>Tkinter</span><span>SQLite WAL</span><span>BepInEx</span><span>Harmony</span><span>IL2CPP</span><span>OpenCV</span><span>YOLO</span><span>Segment Anything</span><span>Cloudflare Tunnel</span><span>PowerShell</span><span>PyInstaller</span><span>Nuitka</span>
-        <span>Python</span><span>Tkinter</span><span>SQLite WAL</span><span>BepInEx</span><span>Harmony</span><span>IL2CPP</span><span>OpenCV</span><span>YOLO</span><span>Segment Anything</span><span>Cloudflare Tunnel</span><span>PowerShell</span><span>PyInstaller</span><span>Nuitka</span>
+        <span>Python</span><span>Tkinter</span><span>SQLite WAL</span><span>WebDAV</span><span>OpenCV</span><span>YOLO</span><span>Segment Anything</span><span>Cloudflare R2</span><span>WebView</span><span>PyInstaller</span><span>Nuitka</span><span>mDNS</span>
+        <span>Python</span><span>Tkinter</span><span>SQLite WAL</span><span>WebDAV</span><span>OpenCV</span><span>YOLO</span><span>Segment Anything</span><span>Cloudflare R2</span><span>WebView</span><span>PyInstaller</span><span>Nuitka</span><span>mDNS</span>
+        <span>Python</span><span>JavaScript</span><span>SQLite WAL</span><span>OpenCV</span><span>YOLO</span><span>Segment Anything</span><span>WebDAV</span><span>HTTP / SSE</span><span>mDNS</span><span>PyInstaller</span><span>Nuitka</span><span>Cloudflare R2</span><span>GitHub Actions</span>
       </div>
-    </div>
   </section>
 
   <section id="about" class="section">
@@ -110,21 +110,19 @@
         <span class="sec-no">01</span>
         <h2>About</h2>
         <span class="sec-rule" aria-hidden="true"></span>
-      </header>
-      <div class="about">
         <div class="prose">
-          <p class="lead">Independent developer. By day I run samples in the lab; at night I write tools that automate the repetitive parts away.</p>
-          <p>My work falls into three rough groups: <b>desktop tools that turn repetitive work into one double-click</b>; <b>local systems several lab members can use at once</b>, such as sample intake, test records, and report publishing; and <b>self-explanatory game trainers</b> for single-player games.</p>
-          <p>One technical habit runs through all of it: <b>keep it single-file when possible, keep it offline when possible, and keep dependencies minimal</b>. Most of my projects start an HTTP server with the Python standard library, store data in SQLite, and use Tkinter or plain HTML for the UI — copy the folder and it runs.</p>
+          <p class="lead">These public projects cover four kinds of local tools: batch image processing, LAN file sharing, device-to-device file transfer, and document automation that turns photos and spreadsheets into PPTX files.</p>
+          <p>The projects target Windows and favor offline operation: <b>local HTTP servers built on the Python standard library</b>, <b>SQLite in WAL mode</b> for metadata, and either Tkinter or plain HTML / JS for the interface. Distribution uses PyInstaller or Nuitka depending on the package.</p>
+          <p>Project pages aim to give verifiable details: <b>feature boundaries, release history, tests and checksums, download and update manifests</b>, plus engineering questions that are worth discussing further.</p>
         </div>
         <ul class="facts">
-          <li><span>Location</span><b>China · lab environment</b></li>
-          <li><span>Languages</span><b>Python / C# / PowerShell</b></li>
-          <li><span>Interfaces</span><b>Tkinter · plain HTML</b></li>
-          <li><span>Building</span><b>Lab management platform</b></li>
-          <li><span>License</span><b>Mostly MIT</b></li>
+          <li><span>Areas</span><b>Desktop · LAN · imaging · documents</b></li>
+          <li><span>Languages</span><b>Python / JavaScript / HTML / CSS</b></li>
+          <li><span>Storage</span><b>SQLite WAL</b></li>
+          <li><span>Packaging</span><b>PyInstaller · Nuitka</b></li>
+          <li><span>License</span><b>MIT for public repos</b></li>
         </ul>
-      </div>
+      </header>
     </div>
   </section>
 
@@ -132,7 +130,7 @@
     <div class="wrap">
       <header class="sec-head">
         <span class="sec-no">02</span>
-        <h2>Work</h2>
+        <h2>Open-source projects</h2>
         <span class="sec-rule" aria-hidden="true"></span>
       </header>
 
@@ -194,29 +192,6 @@
           </div>
         </article>
 
-        <article class="card">
-          <div class="card-top"><h3>LabLink</h3><span class="badge">LAN</span></div>
-          <p>Hub + client roles for file transfer (currently v1.5.2): UDP multicast discovery, pairing approval, recycle bin, file locks, SHA-256 deduplication, multi-account roles, and an optional Cloudflare tunnel for external access.</p>
-          <ul class="chips"><li>Python</li><li>SQLite</li><li>SSE</li><li>Multicast</li><li>Tri-lingual</li></ul>
-        </article>
-
-        <article class="card">
-          <div class="card-top"><h3>LabCenter</h3><span class="badge">Platform</span></div>
-          <p>Lab management platform (1.6.49 series): sample intake and job assignment, test records, Gantt scheduling, consumables, training, read-only display board, and a label template designer. Standard-library HTTP + SQLite WAL, multi-account roles, admin TOTP 2FA, upgrade and rollback support.</p>
-          <ul class="chips"><li>Python</li><li>SQLite WAL</li><li>Plain HTML</li><li>TOTP</li></ul>
-        </article>
-
-        <article class="card">
-          <div class="card-top"><h3>Lab Report Generator</h3><span class="badge">Tool</span></div>
-          <p>Batch-generate Word reports from test data and templates (currently V1.0.1). Integrates with LabLink to publish directly to a report center that others can open by QR code. Each version keeps its own directory so older releases stay available for rollback.</p>
-          <ul class="chips"><li>Python</li><li>python-docx</li><li>Tkinter</li></ul>
-        </article>
-
-        <article class="card card-muted">
-          <div class="card-top"><h3>Unity Trainer Collection</h3><span class="badge badge-dim">Now private</span></div>
-          <p>BepInEx-based trainers for single-player games, covering 20 titles with an in-game F9 menu. Early work, split into one repository per game, and no longer public.</p>
-          <ul class="chips"><li>C#</li><li>BepInEx</li><li>Harmony</li><li>IL2CPP</li></ul>
-        </article>
       </div>
     </div>
   </section>
@@ -226,16 +201,17 @@
       <div class="metrics">
         <div class="metric"><b>10,428</b><span>lines in the Image Batch Processor main program, still a single file</span></div>
         <div class="metric"><b>475</b><span>unit tests for that project, run before every change</span></div>
-        <div class="metric"><b>1.5.2</b><span>LabLink current version, hub + client roles</span></div>
-        <div class="metric"><b>1.6.49</b><span>LabCenter current series, SQLite WAL + stdlib HTTP</span></div>
+        <div class="metric"><b>2.0.0</b><span>current LabLink version, hub + client roles</span></div>
+        <div class="metric"><b>4</b><span>public projects with release manifests and download checksums</span></div>
       </div>
       <div class="now">
-        <p class="kicker">What I'm working on now</p>
+        <p class="kicker">Current releases and maintenance focus</p>
         <ul>
-          <li><b>LabCenter</b><span>1.6.49.x iterations: label template designer, upgrades and rollback, disk retention policy, performance page.</span></li>
-          <li><b>LanShare</b><span>4.33.x: LAN file sharing with web UI + WebDAV + resumable uploads + share links + recycle bin; Windows single-file build released.</span></li>
-          <li><b>LabLink</b><span>1.5.x: multi-account role boundaries, file locks, cloud tunnel entry; run from source or use the standalone installer.</span></li>
-          <li><b>This site</b><span>Plain static HTML / CSS, hosted on GitHub Pages at www.labdrop.top, source public.</span></li>
+          <li><b>Image Batch Processor</b><span>V15.28: batch resize, five cropping strategies, enhance / watermark / convert, plus optional YOLO + SAM smart cropping; Lite / AI / Nuitka packaging configs.</span></li>
+          <li><b>LabLink</b><span>2.0.0: hub / client roles, pairing approval, web admin console, multilingual UI, and a Windows portable package.</span></li>
+          <li><b>LanShare</b><span>4.33.0: web UI, WebDAV, resumable uploads, share links, recycle bin, HTTPS, and mDNS discovery.</span></li>
+          <li><b>Teardown Report Generator</b><span>1.3.0: photo folders + Excel into PPTX, grouped by SN, template-driven, offline desktop app with CLI.</span></li>
+          <li><b>Release channel</b><span>assets.labdrop.top publishes latest.json manifests, historical builds, and SHA-256 checksums.</span></li>
         </ul>
       </div>
     </div>
@@ -251,37 +227,69 @@
       <div class="stack">
         <div class="stack-col">
           <h3>Languages &amp; runtimes</h3>
-          <ul><li>Python 3</li><li>C#</li><li>PowerShell</li><li>Bash</li><li>JavaScript</li></ul>
+          <ul><li>Python 3</li><li>JavaScript</li><li>HTML / CSS</li><li>SQL</li></ul>
         </div>
         <div class="stack-col">
           <h3>UI &amp; graphics</h3>
-          <ul><li>Tkinter</li><li>Pillow</li><li>OpenCV</li><li>HTML / CSS</li></ul>
+          <ul><li>Tkinter</li><li>Pillow</li><li>OpenCV</li><li>YOLO / SAM</li></ul>
         </div>
         <div class="stack-col">
           <h3>Data &amp; networking</h3>
-          <ul><li>SQLite WAL</li><li>HTTP / SSE</li><li>UDP multicast</li><li>Cloudflare Tunnel</li><li>TOTP</li></ul>
+          <ul><li>SQLite WAL</li><li>HTTP / SSE</li><li>WebDAV</li><li>UDP multicast</li><li>mDNS</li></ul>
         </div>
         <div class="stack-col">
-          <h3>Build &amp; reversing</h3>
-          <ul><li>PyInstaller</li><li>Nuitka</li><li>BepInEx</li><li>Harmony</li><li>IL2CPP</li></ul>
+          <h3>Build &amp; distribution</h3>
+          <ul><li>PyInstaller</li><li>Nuitka</li><li>GitHub Actions</li><li>Cloudflare R2</li></ul>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section" aria-label="Principles">
+  <section id="notes" class="section">
     <div class="wrap">
       <header class="sec-head">
         <span class="sec-no">04</span>
-        <h2>How I build</h2>
+        <h2>Engineering notes</h2>
         <span class="sec-rule" aria-hidden="true"></span>
       </header>
-      <ol class="principles">
-        <li><b>Single-file first</b><span>If one .py can do the job, don't split it into packages — someone should be able to double-click and run it. Splitting is only worth it for a visible benefit.</span></li>
-        <li><b>Offline first</b><span>Fewer dependencies is better, and it should work without internet. Online services stay optional enhancements; they never lock basic features.</span></li>
-        <li><b>Tests before changes</b><span>Image Batch Processor has 475 unit tests and LabCenter runs regression on every version. Check green before shipping.</span></li>
-        <li><b>Keep version folders</b><span>Every upgrade gets its own directory (V0.9.7, V1.0.0, …). Old versions remain for rollback and are never overwritten.</span></li>
-      </ol>
+      <div class="grid">
+        <article class="card">
+          <div class="card-top"><h3>Single-process LAN services</h3><span class="badge">HTTP · SQLite</span></div>
+          <p>Both LanShare and LabLink keep their services inside one double-clickable process: HTTP / SSE serves the UI and event stream, SQLite stores metadata, and mDNS or UDP multicast handles LAN discovery. Open questions include write-lock granularity and the boundary between concurrent uploads and large downloads.</p>
+          <ul class="chips"><li>HTTP / SSE</li><li>SQLite WAL</li><li>mDNS</li><li>UDP multicast</li></ul>
+          <div class="feature-links">
+            <a class="link-arrow" href="https://github.com/HCLLVHM/lanshare/discussions" target="_blank" rel="noopener">Join discussion</a>
+            <a class="link-arrow" href="lanshare.html">Project details</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-top"><h3>Resumable uploads and local file model</h3><span class="badge">WebDAV</span></div>
+          <p>Uploads are split into chunks with recorded progress so the browser and WebDAV share one file tree. On top of that sit temporary share links, a recycle bin, file locks, and audit trails. Worth discussing: idempotent resume, permission boundaries for temporary links, and consistency between delete and recycle actions.</p>
+          <ul class="chips"><li>WebDAV</li><li>Resumable Upload</li><li>Recycle bin</li><li>Audit</li></ul>
+          <div class="feature-links">
+            <a class="link-arrow" href="lanshare-guide.html">Usage guide</a>
+            <a class="link-arrow" href="https://github.com/HCLLVHM/lanshare/discussions" target="_blank" rel="noopener">Join discussion</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-top"><h3>Batch image processing pipeline</h3><span class="badge">YOLO + SAM</span></div>
+          <p>Image Batch Processor chains resize, cropping, enhancement, watermarking, and format conversion into a reusable pipeline: local rules first, optional AI cropping on demand. Topics include the trade-offs among five cropping strategies, the YOLO + Segment Anything call path, batch concurrency, and state management across the three-language UI.</p>
+          <ul class="chips"><li>Pillow</li><li>OpenCV</li><li>YOLO</li><li>Segment Anything</li></ul>
+          <div class="feature-links">
+            <a class="link-arrow" href="https://github.com/HCLLVHM/image-batch-processor/discussions" target="_blank" rel="noopener">Join discussion</a>
+            <a class="link-arrow" href="image-batch-processor.html">Project details</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-top"><h3>PPTX layout automation pipeline</h3><span class="badge">python-pptx</span></div>
+          <p>Teardown Report Generator groups photos and Excel records by SN, then maps them onto PPTX template placeholders. It runs offline as both a CLI and a desktop app. Open topics: template stability, image rotation and scaling, failure recovery during batch exports, and extensibility of the report structure.</p>
+          <ul class="chips"><li>python-pptx</li><li>Excel</li><li>CLI</li><li>Offline</li></ul>
+          <div class="feature-links">
+            <a class="link-arrow" href="https://github.com/HCLLVHM/teardown-report-generator/discussions" target="_blank" rel="noopener">Join discussion</a>
+            <a class="link-arrow" href="https://www.labdrop.top/teardown-report-generator/" target="_blank" rel="noopener">Project page</a>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -289,29 +297,29 @@
     <div class="wrap">
       <header class="sec-head">
         <span class="sec-no">05</span>
-        <h2>Log</h2>
+        <h2>Releases</h2>
         <span class="sec-rule" aria-hidden="true"></span>
       </header>
       <ol class="timeline">
         <li>
-          <time>2026</time>
-          <div><h3>LanShare 4.33.0 released</h3><p>The LAN file sharing tool got a Windows single-file build and its first GitHub Release; web UI, WebDAV, resumable uploads, and recycle bin all ship in one program.</p></div>
+          <time>2026-12</time>
+          <div><h3>LabLink 2.0.0 released</h3><p>WebView UI migration: hub / client roles, pairing approval, web admin console, multilingual interface, and a Windows portable package, with the R2 release manifest updated.</p></div>
+        </li>
+        <li>
+          <time>2026-12</time>
+          <div><h3>Image Batch Processor V15.28 online</h3><p>The latest build is available from assets.labdrop.top with direct download and latest.json; the v1.0.0 open-source release, SHA-256 checksums, and automated build workflow remain available.</p></div>
+        </li>
+        <li>
+          <time>2026-12</time>
+          <div><h3>Teardown Report Generator v1.3.0 open-sourced</h3><p>Photo folders and Excel records become a PPTX report, grouped by SN and driven by templates, with a single-file exe, CLI, and project page.</p></div>
+        </li>
+        <li>
+          <time>2026-12</time>
+          <div><h3>LanShare 4.33.0 released</h3><p>The first GitHub Release shipped a Windows single-file build with web UI, WebDAV, resumable uploads, share links, and a recycle bin in one program.</p></div>
         </li>
         <li>
           <time>2026</time>
-          <div><h3>Portfolio and open-source repos online</h3><p>Built this site on GitHub Pages with a custom domain, open-sourced Image Batch Processor, and added bilingual docs, CI, unit tests, and screenshots.</p></div>
-        </li>
-        <li>
-          <time>2025</time>
-          <div><h3>Lab systems took shape</h3><p>LabLink grew from 0.9 to 1.5 (hub / client, multi-account, file locks, cloud tunnel), while LabCenter grew from sample intake to Gantt scheduling, consumables, read-only display, and TOTP 2FA.</p></div>
-        </li>
-        <li>
-          <time>2024</time>
-          <div><h3>Image Batch Processor kept iterating</h3><p>From "batch resize" to manual crop boxes, AI cropping, multi-model switching, and a Chinese / English / Vietnamese interface.</p></div>
-        </li>
-        <li>
-          <time>2023</time>
-          <div><h3>Started using GitHub</h3><p>Created an account and moved the Unity trainers there; those repositories later became private backups.</p></div>
+          <div><h3>Project documentation site</h3><p>Bilingual home pages, project detail pages, usage guides, and release status pages went live; downloads now point to the R2 release channel for easier version and file verification.</p></div>
         </li>
       </ol>
     </div>
@@ -320,12 +328,13 @@
   <section id="contact" class="section section-last">
     <div class="wrap contact">
       <div>
-        <h2>Want to talk tools, or need something that runs?</h2>
-        <p>Opening a GitHub issue is fastest; email works too. Describe the use case and the outcome you want, and I usually reply.</p>
+        <h2>Continue the discussion on GitHub</h2>
+        <p>Use case questions, implementation details, and improvement ideas are welcome in each repository's Discussions. Reproducible bugs can go straight to Issues. Downloads and release manifests live at assets.labdrop.top.</p>
       </div>
       <div class="contact-links">
         <a class="btn btn-solid" href="https://github.com/HCLLVHM" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn" href="mailto:125500205@qq.com">125500205@qq.com</a>
+        <a class="btn" href="https://github.com/HCLLVHM/lanshare/discussions" target="_blank" rel="noopener">Discussions</a>
+        <a class="btn" href="https://assets.labdrop.top/" target="_blank" rel="noopener">Release hub</a>
       </div>
     </div>
   </section>

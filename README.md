@@ -1,6 +1,6 @@
 # HCLLVHM.github.io
 
-个人主页源码（纯静态，无构建步骤）。
+HCLStudio 项目与技术文档站点源码（纯静态，无构建步骤）。
 
 | 文件 | 作用 |
 | --- | --- |
@@ -14,7 +14,7 @@
 | `404.html` | 自定义 404 页（GitHub Pages 自动使用根目录的 404.html） |
 | `robots.txt` | 允许抓取并声明 sitemap 地址 |
 | `sitemap.xml` | 站点地图（中英文首页、详情页与使用说明页） |
-| `assets/` | 头像、横幅、项目截图、社交分享图 `og.png` |
+| `assets/` | 横幅、项目截图、社交分享图 `og.png` |
 | `docs/custom-domain.md` | 用自有域名（labdrop.top）指向本站的完整步骤与排错表 |
 | `.nojekyll` | 关掉 Jekyll，静态文件原样发布 |
 
