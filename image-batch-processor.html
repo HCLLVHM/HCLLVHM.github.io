@@ -29,7 +29,7 @@
 <link rel="icon" href="assets/avatar.png" />
 <link rel="apple-touch-icon" href="assets/avatar.png" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"图片批处理器","operatingSystem":"Windows","softwareVersion":"1.0.0 (V15)","applicationCategory":"MultimediaApplication","license":"https://opensource.org/licenses/MIT","url":"https://www.labdrop.top/image-batch-processor.html","codeRepository":"https://github.com/HCLLVHM/image-batch-processor","author":{"@type":"Organization","name":"HCLStudio"},"offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"图片批处理器","operatingSystem":"Windows","softwareVersion":"15.28","applicationCategory":"MultimediaApplication","license":"https://opensource.org/licenses/MIT","url":"https://www.labdrop.top/image-batch-processor.html","codeRepository":"https://github.com/HCLLVHM/image-batch-processor","author":{"@type":"Organization","name":"HCLStudio"},"offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}}
 </script>
 <link rel="stylesheet" href="style.css?v=20261215b" />
 </head>
@@ -67,11 +67,11 @@
         <p class="case-lead">一次处理成百上千张图片：批量改尺寸、智能裁切、增强、水印、转格式。纯 Python + Tkinter 单文件程序，本地算法开箱即用，想更准可以接 YOLO + SAM 做 AI 裁切。</p>
         <div class="case-actions">
           <a class="btn btn-solid" href="https://github.com/HCLLVHM/image-batch-processor" target="_blank" rel="noopener">查看源码</a>
-          <a class="btn" href="https://github.com/HCLLVHM/image-batch-processor/releases/tag/v1.0.0" target="_blank" rel="noopener">下载 Lite 版 v1.0.0</a>
+          <a class="btn" href="https://assets.labdrop.top/apps/image-batch-processor/releases/15.28/ImgProc_V15.28_Multi_Lite.exe" target="_blank" rel="noopener">下载 V15.28 Lite 版</a>
           <a class="btn" href="https://github.com/HCLLVHM/image-batch-processor/blob/main/docs/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md" target="_blank" rel="noopener">使用说明</a>
         </div>
         <dl class="case-meta">
-          <div><dt>当前版本</dt><dd>v1.0.0 · V15 系列</dd></div>
+          <div><dt>当前版本</dt><dd>V15.28</dd></div>
           <div><dt>运行环境</dt><dd>Windows · Python 3.10+</dd></div>
           <div><dt>开源许可</dt><dd>MIT</dd></div>
         </dl>
@@ -111,9 +111,9 @@
       <ol class="steps">
         <li><b>从源码直接运行</b><span>安装 Python 3.10+ 后在仓库目录执行 <code>pip install -r requirements.txt</code>，再运行 <code>python imgproc.py</code>；Windows 下也可以直接双击 <code>run.bat</code>。</span></li>
         <li><b>可选：启用 AI 裁切</b><span>基础功能只依赖 Pillow / OpenCV / NumPy。需要 AI 裁切时按使用说明安装 <code>ultralytics</code> 等可选依赖，把 <code>*.pt</code> / <code>*.pth</code> 权重放到程序同目录；训练自己的检测模型可以看「模型训练」文档。</span></li>
-        <li><b>打包成 exe</b><span>仓库附带 <code>Lite.spec</code>（轻量版，依赖少）与 <code>AI.spec</code>（完整版，包含 torch / ultralytics / SAM）两套 PyInstaller 配置；Windows Lite 版已发布到 <a href="https://github.com/HCLLVHM/image-batch-processor/releases/tag/v1.0.0">Releases v1.0.0</a>，解压后运行 <code>ImgProc_Lite.exe</code>；维护者也可推送标签或手动运行 Build Lite Executable 工作流重新构建。</span></li>
+        <li><b>打包成 exe</b><span>仓库附带 <code>Lite.spec</code>（轻量版，依赖少）与 <code>AI.spec</code>（完整版，包含 torch / ultralytics / SAM）两套 PyInstaller 配置；Windows Lite 最新版（V15.28）已发布到 <a href="https://assets.labdrop.top/apps/image-batch-processor/releases/15.28/ImgProc_V15.28_Multi_Lite.exe">assets.labdrop.top</a>，下载后直接运行 exe；维护者也可推送标签或手动运行 Build Lite Executable 工作流重新构建。</span></li>
       </ol>
-      <p class="case-note">仓库只保留源码、文档与示例数据；模型权重与打包产物不提交进仓库。普通用户可直接下载 Windows Lite 版 v1.0.0（含 SHA256SUMS.txt），也可以从源码运行或到 Releases 页面查看历史版本。</p>
+      <p class="case-note">仓库只保留源码、文档与示例数据；模型权重与打包产物不提交进仓库。普通用户可直接下载 Windows 最新 Lite 版 V15.28，也可以从源码运行或到 Releases 页面查看历史版本。</p>
     </div>
   </section>
 
